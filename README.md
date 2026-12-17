@@ -28,7 +28,7 @@ Run `python tools/summarize.py` to recompute the table from [per-meeting counts]
 
 ## Quick start
 
-Use **Linux x86-64, Python 3.11, curl, libsndfile and an NVIDIA GPU** with compute capability 8.0 or newer. The evaluated runtime used a CUDA-enabled PyTorch 2.8.0 build on RTX 4090. Long recordings need additional GPU memory. The decoder uses a private PyTorch attention operator, so keep the pinned versions.
+Use **Linux x86-64, Python 3.11, libsndfile and an NVIDIA GPU** with compute capability 8.0 or newer. The evaluated runtime used a CUDA-enabled PyTorch 2.8.0 build on RTX 4090. Long recordings need additional GPU memory. The decoder uses a private PyTorch attention operator, so keep the pinned versions.
 
 Run from the repository root. The speaker embedding subprocess uses its own torchaudio environment.
 
@@ -46,6 +46,8 @@ CUDA_VISIBLE_DEVICES=0 .venv/bin/python -m twinscale meeting.wav outputs/meeting
 ```
 
 The preparation step downloads the [project adapters](https://github.com/SleepwalkingNote/TwinScale-ASR/releases/download/v1.0.0/twinscale-direct-v1.safetensors) and pinned [upstream models and source](NOTICE.md). It checks the release SHA-256, Hub file digests and ReDimNet2 archive before use. Review the upstream code and terms first. The MOSS loader enables `trust_remote_code` on the verified local snapshot. After preparation, inference uses local files.
+
+For a server with limited network access, prepare the files on a connected machine first. The download command needs only Python 3.11. Copy both `weights/` and `.tools/` to the repository root on the server, then run `.venv/bin/python -m twinscale.artifacts --verify-only`. To retrieve only the project checkpoint, use `python -m twinscale.artifacts --adapter-only`.
 
 The input must be readable by libsndfile. The loader selects channel zero and resamples to 16 kHz. Choose a new JSON file for each run. The command refuses to overwrite an existing file. If the token limit is reached, it writes the partial result with `terminates=false` and exits with status 2.
 

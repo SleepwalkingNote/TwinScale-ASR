@@ -1,16 +1,18 @@
 """Offline tests. All examples use synthetic values."""
 
 import hashlib
+from io import BytesIO
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 import soundfile as sf
 import torch
 
 from twinscale.adapters import MossSpeakerAdapter, AcousticSkip, activity_masks, frame_states
-from twinscale.artifacts import matches
+from twinscale.artifacts import fetch, matches
 from twinscale.audio import parse, audio
 from twinscale.conditioning import acoustic_hook, condition
 from twinscale.penalty import TokenPenalty, penalize_repeats
@@ -127,6 +129,37 @@ class CoreTests(unittest.TestCase):
         self.assertEqual((after != before).sum().item(), 1)
         self.assertLess(after[0, 0, 5], before[0, 0, 5])
         torch.testing.assert_close(head(embed(token)), before)
+
+    @patch("twinscale.artifacts.time.sleep")
+    @patch("twinscale.artifacts.urllib.request.build_opener")
+    def test_download_retry_and_cache(self, opener, sleep):
+        source = opener.return_value
+        source.open.side_effect = [TimeoutError(), BytesIO(b"truncated"), BytesIO(b"valid")]
+        with tempfile.TemporaryDirectory() as folder:
+            file = Path(folder) / "model"
+
+            def verify(path):
+                return path.read_bytes() == b"valid"
+
+            fetch("https://example.org/model", file, verify)
+            fetch("https://example.org/model", file, verify)
+            self.assertTrue(verify(file))
+            self.assertEqual(source.open.call_count, 3)
+            self.assertEqual(sleep.call_count, 2)
+            self.assertEqual(list(file.parent.iterdir()), [file])
+
+    @patch("twinscale.artifacts.time.sleep")
+    @patch("twinscale.artifacts.urllib.request.build_opener")
+    def test_rejects_unverified_download(self, opener, sleep):
+        opener.return_value.open.side_effect = [BytesIO(b"bad") for _ in range(3)]
+        with tempfile.TemporaryDirectory() as folder:
+            file = Path(folder) / "model"
+            file.write_bytes(b"original")
+            with self.assertRaises(RuntimeError):
+                fetch("https://example.org/model", file, lambda p: False)
+            self.assertEqual(file.read_bytes(), b"original")
+            with self.assertRaises(ValueError):
+                fetch("http://example.org/model", file, lambda p: False)
 
     def test_detects_same_size_file_change(self):
         with tempfile.TemporaryDirectory() as folder:

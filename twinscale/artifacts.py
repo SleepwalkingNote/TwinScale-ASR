@@ -4,8 +4,12 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-import subprocess
+from http.client import HTTPException
+import shutil
 import tarfile
+import tempfile
+import time
+import urllib.request
 
 MODELS = json.loads(Path(__file__).with_name("models.json").read_text(encoding="utf-8"))
 RELEASE = "https://github.com/SleepwalkingNote/TwinScale-ASR/releases/download/v1.0.0"
@@ -90,33 +94,39 @@ def verify_voice():
     return VOICE
 
 
+class HTTPSOnly(urllib.request.HTTPRedirectHandler):
+    """Follow GitHub and Hub CDN redirects only over HTTPS."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not newurl.startswith("https://"):
+            raise ValueError("Refusing insecure download redirect")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 def fetch(url, path, check):
     if path.is_file() and check(path):
         return
     print("Downloading", path, flush=True)
     path.parent.mkdir(parents=True, exist_ok=True)
-    part = path.with_suffix(path.suffix + ".part")
-    subprocess.run(
-        [
-            "curl",
-            "-fLsS",
-            "--retry",
-            "3",
-            "--connect-timeout",
-            "25",
-            "--proto",
-            "=https",
-            "--proto-redir",
-            "=https",
-            "-o",
-            str(part),
-            url,
-        ],
-        check=True,
-    )
-    if not check(part):
-        raise ValueError(f"Hash failed for {path}")
-    part.replace(path)
+    if not url.startswith("https://"):
+        raise ValueError("Expected an HTTPS download")
+    opener = urllib.request.build_opener(HTTPSOnly())
+    request = urllib.request.Request(url, headers={"User-Agent": "TwinScale-ASR/1.0"})
+    with tempfile.TemporaryDirectory(dir=path.parent) as directory:
+        part = Path(directory) / "payload.part"
+        for attempt in range(3):
+            try:
+                with opener.open(request, timeout=60) as response, part.open("wb") as dst:
+                    shutil.copyfileobj(response, dst, length=1024 * 1024)
+                if not check(part):
+                    raise ValueError(f"Hash failed for {path}")
+                part.replace(path)
+                return
+            except (OSError, HTTPException, ValueError) as exc:
+                if attempt == 2:
+                    raise RuntimeError(f"Could not fetch or verify {path}") from exc
+                print(f"Retrying {path} after {type(exc).__name__}", flush=True)
+                time.sleep(2**attempt)
 
 
 def main():

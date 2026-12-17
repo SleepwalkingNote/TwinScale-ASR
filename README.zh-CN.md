@@ -21,7 +21,7 @@
 
 ## 安装与推理
 
-建议使用 Linux x86-64、Python 3.11、curl、libsndfile 和计算能力至少为 8.0 的 NVIDIA GPU。评测采用 RTX 4090。整会生成需要为音频前缀和自回归输出预留显存。解码器调用了 PyTorch 的底层注意力接口，请使用指定版本。
+建议使用 Linux x86-64、Python 3.11、libsndfile 和计算能力至少为 8.0 的 NVIDIA GPU。评测采用 RTX 4090。整会生成需要为音频前缀和自回归输出预留显存。解码器调用了 PyTorch 的底层注意力接口，请使用指定版本。
 
 ```bash
 git clone https://github.com/SleepwalkingNote/TwinScale-ASR.git
@@ -36,6 +36,8 @@ CUDA_VISIBLE_DEVICES=0 .venv/bin/python -m twinscale meeting.wav outputs/meeting
 ```
 
 在项目根目录下执行。第二个环境只用于 ReDimNet2 声纹提取。准备命令下载固定版本的模型及源码并校验文件，MOSS 使用本地已核对的自定义模型代码。请先阅读[上游来源与许可](NOTICE.md)。准备完成后可本地推理。
+
+若服务器下载受限，可以先在能联网的机器上用 Python 3.11 执行 `python -m twinscale.artifacts`，再将 `weights/` 和 `.tools/` 两个目录复制到服务器项目根目录，执行 `.venv/bin/python -m twinscale.artifacts --verify-only` 离线校验。只下载项目增量权重时可加 `--adapter-only`。
 
 输出 JSON 中的 `segments` 包含每段的 `start`、`end`、`speaker_id` 和 `text`。时间单位为秒。若 `terminates` 为假，输出可能不完整，程序保留部分结果并返回退出码 2。输出文件须使用新路径。
 
