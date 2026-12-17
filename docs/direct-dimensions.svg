@@ -1,0 +1,690 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1760" viewBox="0 0 1800 1760" role="img" aria-labelledby="title desc" stroke-linecap="round" stroke-linejoin="round">
+<title id="title">MOSS Direct 逐层维度与说话人条件调制</title><desc id="desc">10 秒单声道示例。Nemotron 与 ReDimNet2 提供场景、逐路状态、声纹和置信度。双尺度 FiLM 先逐路调制再混合，跨层门控融合 20 ms 与 80 ms 特征。Qwen3 直接生成话轮。波形、色块和输出话轮均为示意。</desc>
+<rect x="0" y="0" width="1800" height="1760" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.9"/>
+<g id="a-front-ends">
+<text x="30" y="44.69" fill="#152B43" font-size="30" font-family="Georgia, Times New Roman, serif" font-weight="bold" font-style="normal" textLength="44.678" lengthAdjust="spacingAndGlyphs">(a)</text>
+<text x="88" y="45.38" fill="#152B43" font-size="30" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="bold" font-style="normal" textLength="409.365" lengthAdjust="spacingAndGlyphs">说话人条件与 MOSS 转写主干</text>
+<text x="615" y="43.197" fill="#263C53" font-size="20.8" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="298.502" lengthAdjust="spacingAndGlyphs">10 秒单声道示例，省略批次维 1</text>
+<path d="M1075 35 L1108.97 35" fill="none" stroke="#285F94" stroke-width="2.8"/>
+<path d="M1117 35 L1106 39.895 L1106 30.105 Z" fill="#285F94" stroke="none" stroke-width="0"/>
+<text x="1126" y="41.92" fill="#263C53" font-size="20" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="80" lengthAdjust="spacingAndGlyphs">声学主干</text>
+<path d="M1280 35 L1313.97 35" fill="none" stroke="#087668" stroke-width="2.8" stroke-dasharray="8 5"/>
+<path d="M1322 35 L1311 39.895 L1311 30.105 Z" fill="#087668" stroke="none" stroke-width="0"/>
+<text x="1331" y="41.92" fill="#263C53" font-size="20" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="100" lengthAdjust="spacingAndGlyphs">说话人条件</text>
+<path d="M1514 35 L1547.97 35" fill="none" stroke="#AE531C" stroke-width="2.8"/>
+<path d="M1556 35 L1545 39.895 L1545 30.105 Z" fill="#AE531C" stroke="none" stroke-width="0"/>
+<text x="1565" y="41.92" fill="#263C53" font-size="20" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="80" lengthAdjust="spacingAndGlyphs">跨层特征</text>
+<text x="41" y="227.304" fill="#152B43" font-size="24" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="bold" font-style="normal" textLength="96" lengthAdjust="spacingAndGlyphs">会议音频</text>
+<path d="M24 284 L154 284" fill="none" stroke="#285F94" stroke-width="1.35"/>
+<path d="M24 283.216 L24 284.784" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M25.477 283.207 L25.477 284.793" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M26.955 283.2 L26.955 284.8" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M28.432 283.095 L28.432 284.905" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M29.909 282.945 L29.909 285.055" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M31.386 282.113 L31.386 285.887" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M32.864 282.113 L32.864 285.887" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M34.341 281.042 L34.341 286.958" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M35.818 275.129 L35.818 292.871" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M37.295 276.072 L37.295 291.928" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M38.773 266.316 L38.773 301.684" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M40.25 267.731 L40.25 300.269" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M41.727 275.191 L41.727 292.809" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M43.205 277.481 L43.205 290.519" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M44.682 274.325 L44.682 293.675" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M46.159 278.05 L46.159 289.95" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M47.636 273.904 L47.636 294.096" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M49.114 274.338 L49.114 293.662" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M50.591 267.537 L50.591 300.463" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M52.068 269.097 L52.068 298.903" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M53.545 257.605 L53.545 310.395" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M55.023 268.924 L55.023 299.076" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M56.5 269.228 L56.5 298.772" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M57.977 254.806 L57.977 313.194" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M59.455 267.078 L59.455 300.922" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M60.932 253.244 L60.932 314.756" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M62.409 263.452 L62.409 304.548" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M63.886 267.412 L63.886 300.588" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M65.364 275.428 L65.364 292.572" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M66.841 270.931 L66.841 297.069" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M68.318 278.083 L68.318 289.917" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M69.795 278.301 L69.795 289.699" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M71.273 277.369 L71.273 290.631" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M72.75 277.166 L72.75 290.834" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M74.227 278.128 L74.227 289.872" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M75.705 274.393 L75.705 293.607" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M77.182 278.285 L77.182 289.715" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M78.659 278.115 L78.659 289.885" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M80.136 271.272 L80.136 296.728" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M81.614 275.585 L81.614 292.415" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M83.091 270.657 L83.091 297.343" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M84.568 276.977 L84.568 291.023" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M86.045 273.62 L86.045 294.38" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M87.523 279.312 L87.523 288.688" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M89 277.374 L89 290.626" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M90.477 279.736 L90.477 288.264" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M91.955 280.196 L91.955 287.804" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M93.432 273.28 L93.432 294.72" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M94.909 268.639 L94.909 299.361" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M96.386 266.478 L96.386 301.522" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M97.864 257.25 L97.864 310.75" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M99.341 269.84 L99.341 298.16" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M100.818 268.982 L100.818 299.018" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M102.295 263.13 L102.295 304.87" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M103.773 270.42 L103.773 297.58" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M105.25 268.027 L105.25 299.973" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M106.727 270.961 L106.727 297.039" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M108.205 256.862 L108.205 311.138" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M109.682 269.953 L109.682 298.047" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M111.159 254.765 L111.159 313.235" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M112.636 263.379 L112.636 304.621" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M114.114 270.138 L114.114 297.862" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M115.591 253.737 L115.591 314.263" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M117.068 256.562 L117.068 311.438" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M118.545 261.137 L118.545 306.863" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M120.023 262.458 L120.023 305.542" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M121.5 267.423 L121.5 300.577" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M122.977 270.881 L122.977 297.119" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M124.455 272.839 L124.455 295.161" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M125.932 276.652 L125.932 291.348" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M127.409 278.987 L127.409 289.013" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M128.886 279.192 L128.886 288.808" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M130.364 278.922 L130.364 289.078" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M131.841 282.072 L131.841 285.928" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M133.318 281.358 L133.318 286.642" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M134.795 282.129 L134.795 285.871" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M136.273 281.741 L136.273 286.259" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M137.75 279.803 L137.75 288.197" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M139.227 278.355 L139.227 289.645" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M140.705 277.467 L140.705 290.533" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M142.182 278.054 L142.182 289.946" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M143.659 275.032 L143.659 292.968" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M145.136 277.67 L145.136 290.33" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M146.614 279.949 L146.614 288.051" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M148.091 281.466 L148.091 286.534" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M149.568 282.586 L149.568 285.414" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M151.045 282.765 L151.045 285.235" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M152.523 282.984 L152.523 285.016" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<path d="M154 283.191 L154 284.809" fill="none" stroke="#285F94" stroke-width="1.125"/>
+<text x="54.731" y="356.888" fill="#184A78" font-size="21" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-style="normal" textLength="66.538" lengthAdjust="spacingAndGlyphs">16 kHz</text>
+<text x="39.617" y="390.116" fill="#184A78" font-size="22" font-family="Consolas, Menlo, monospace" font-weight="bold" font-style="normal" textLength="96.766" lengthAdjust="spacingAndGlyphs">[160000]</text>
+<path d="M154 284 L171 284" fill="none" stroke="#152B43" stroke-width="2.7"/>
+<circle cx="171" cy="284" r="4.7" fill="#152B43" stroke="none" stroke-width="2"/>
+<path d="M171 284 L171 179 L189.24 179" fill="none" stroke="#087668" stroke-width="2.8"/>
+<path d="M198 179 L186 184.34 L186 173.66 Z" fill="#087668" stroke="none" stroke-width="0"/>
+<path d="M171 284 L171 414 L189.24 414" fill="none" stroke="#285F94" stroke-width="2.8"/>
+<path d="M198 414 L186 419.34 L186 408.66 Z" fill="#285F94" stroke="none" stroke-width="0"/>
+<rect x="198" y="90" width="264" height="176" rx="7" fill="#FFFFFF" stroke="#087668" stroke-width="2"/>
+<rect x="199.7" y="91.7" width="260.6" height="45" rx="6" fill="#E0F4EF" stroke="none" stroke-width="1.9"/>
+<rect x="199.7" y="130" width="260.6" height="7" rx="0" fill="#E0F4EF" stroke="none" stroke-width="1.9"/>
+<text x="238.695" y="120.544" fill="#075F59" font-size="23" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-style="normal" textLength="108.61" lengthAdjust="spacingAndGlyphs">Nemotron</text>
+<rect x="385" y="96" width="64" height="3.42" rx="1" fill="#dcecea" stroke="none" stroke-width="1.9"/>
+<rect x="385" y="96" width="16" height="3.42" rx="1.3" fill="#087668" stroke="none" stroke-width="1.9"/>
+<rect x="385" y="100.5" width="64" height="3.42" rx="1" fill="#dcecea" stroke="none" stroke-width="1.9"/>
+<rect x="397" y="100.5" width="20" height="3.42" rx="1.3" fill="#087668" stroke="none" stroke-width="1.9"/>
+<rect x="385" y="105" width="64" height="3.42" rx="1" fill="#dcecea" stroke="none" stroke-width="1.9"/>
+<rect x="413" y="105" width="8" height="3.42" rx="1.3" fill="#087668" stroke="none" stroke-width="1.9"/>
+<rect x="385" y="109.5" width="64" height="3.42" rx="1" fill="#dcecea" stroke="none" stroke-width="1.9"/>
+<rect x="417" y="109.5" width="28" height="3.42" rx="1.3" fill="#087668" stroke="none" stroke-width="1.9"/>
+<rect x="385" y="114" width="64" height="3.42" rx="1" fill="#dcecea" stroke="none" stroke-width="1.9"/>
+<rect x="389" y="114" width="8" height="3.42" rx="1.3" fill="#087668" stroke="none" stroke-width="1.9"/>
+<rect x="385" y="118.5" width="64" height="3.42" rx="1" fill="#dcecea" stroke="none" stroke-width="1.9"/>
+<rect x="409" y="118.5" width="8" height="3.42" rx="1.3" fill="#087668" stroke="none" stroke-width="1.9"/>
+<rect x="385" y="123" width="64" height="3.42" rx="1" fill="#dcecea" stroke="none" stroke-width="1.9"/>
+<rect x="429" y="123" width="8" height="3.42" rx="1.3" fill="#087668" stroke="none" stroke-width="1.9"/>
+<rect x="385" y="127.5" width="64" height="3.42" rx="1" fill="#dcecea" stroke="none" stroke-width="1.9"/>
+<rect x="437" y="127.5" width="12" height="3.42" rx="1.3" fill="#087668" stroke="none" stroke-width="1.9"/>
+<text x="234.314" y="162.902" fill="#263C53" font-size="19.9" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal" textLength="191.372" lengthAdjust="spacingAndGlyphs">10 ms Mel [1001,128]</text>
+<text x="231.122" y="193.01" fill="#263C53" font-size="19.9" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="197.756" lengthAdjust="spacingAndGlyphs">8 帧堆叠后投影到 512</text>
+<text x="224.063" y="222.76" fill="#263C53" font-size="19.9" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="211.875" lengthAdjust="spacingAndGlyphs">31 层编码，上采样 8 倍</text>
+<text x="220.836" y="251.435" fill="#075F59" font-size="20.9" font-family="Consolas, Menlo, monospace" font-weight="bold" font-style="normal" textLength="218.327" lengthAdjust="spacingAndGlyphs">[1008,8] → [1000,8]</text>
+<path d="M462 179 L490.24 179" fill="none" stroke="#087668" stroke-width="2.8"/>
+<path d="M499 179 L487 184.34 L487 173.66 Z" fill="#087668" stroke="none" stroke-width="0"/>
+<circle cx="480" cy="179" r="4.5" fill="#087668" stroke="none" stroke-width="2"/>
+<path d="M171 179 L171 69 L613 69 L613 82.7" fill="none" stroke="#285F94" stroke-width="2.4"/>
+<path d="M613 90 L608.55 80 L617.45 80 Z" fill="#285F94" stroke="none" stroke-width="0"/>
+<circle cx="171" cy="179" r="4.4" fill="#285F94" stroke="none" stroke-width="2"/>
+<rect x="332.4" y="58.472" width="91.2" height="21.056" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.9"/>
+<text x="340.4" y="75.505" fill="#184A78" font-size="18.8" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="75.2" lengthAdjust="spacingAndGlyphs">原始波形</text>
+<path d="M480 179 L480 280 L825 280 L825 273.3" fill="none" stroke="#087668" stroke-width="2.3" stroke-dasharray="7 5"/>
+<path d="M825 266 L829.45 276 L820.55 276 Z" fill="#087668" stroke="none" stroke-width="0"/>
+<rect x="499" y="90" width="241" height="176" rx="7" fill="#FFFFFF" stroke="#087668" stroke-width="2"/>
+<rect x="500.7" y="91.7" width="237.6" height="45" rx="6" fill="#E0F4EF" stroke="none" stroke-width="1.9"/>
+<rect x="500.7" y="130" width="237.6" height="7" rx="0" fill="#E0F4EF" stroke="none" stroke-width="1.9"/>
+<text x="523.815" y="120.216" fill="#075F59" font-size="22" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-style="normal" textLength="117.369" lengthAdjust="spacingAndGlyphs">ReDimNet2</text>
+<rect x="665" y="96" width="6.375" height="3.8" rx="0.85" fill="#177e71" stroke="none" stroke-width="1.9"/>
+<rect x="665" y="102" width="6.375" height="3.8" rx="0.85" fill="#c8e1dd" stroke="none" stroke-width="1.9"/>
+<rect x="665" y="108" width="6.375" height="3.8" rx="0.85" fill="#3e9489" stroke="none" stroke-width="1.9"/>
+<rect x="665" y="114" width="6.375" height="3.8" rx="0.85" fill="#82bab3" stroke="none" stroke-width="1.9"/>
+<rect x="665" y="120" width="6.375" height="3.8" rx="0.85" fill="#93c3bd" stroke="none" stroke-width="1.9"/>
+<rect x="665" y="126" width="6.375" height="3.8" rx="0.85" fill="#318d81" stroke="none" stroke-width="1.9"/>
+<rect x="673.125" y="96" width="6.375" height="3.8" rx="0.85" fill="#348f83" stroke="none" stroke-width="1.9"/>
+<rect x="673.125" y="102" width="6.375" height="3.8" rx="0.85" fill="#7eb7b0" stroke="none" stroke-width="1.9"/>
+<rect x="673.125" y="108" width="6.375" height="3.8" rx="0.85" fill="#a6cec9" stroke="none" stroke-width="1.9"/>
+<rect x="673.125" y="114" width="6.375" height="3.8" rx="0.85" fill="#1d8275" stroke="none" stroke-width="1.9"/>
+<rect x="673.125" y="120" width="6.375" height="3.8" rx="0.85" fill="#cee4e1" stroke="none" stroke-width="1.9"/>
+<rect x="673.125" y="126" width="6.375" height="3.8" rx="0.85" fill="#3e9489" stroke="none" stroke-width="1.9"/>
+<rect x="681.25" y="96" width="6.375" height="3.8" rx="0.85" fill="#7bb6ae" stroke="none" stroke-width="1.9"/>
+<rect x="681.25" y="102" width="6.375" height="3.8" rx="0.85" fill="#2b8a7e" stroke="none" stroke-width="1.9"/>
+<rect x="681.25" y="108" width="6.375" height="3.8" rx="0.85" fill="#d1e6e3" stroke="none" stroke-width="1.9"/>
+<rect x="681.25" y="114" width="6.375" height="3.8" rx="0.85" fill="#42968b" stroke="none" stroke-width="1.9"/>
+<rect x="681.25" y="120" width="6.375" height="3.8" rx="0.85" fill="#5ca59c" stroke="none" stroke-width="1.9"/>
+<rect x="681.25" y="126" width="6.375" height="3.8" rx="0.85" fill="#c8e1de" stroke="none" stroke-width="1.9"/>
+<rect x="689.375" y="96" width="6.375" height="3.8" rx="0.85" fill="#bddad7" stroke="none" stroke-width="1.9"/>
+<rect x="689.375" y="102" width="6.375" height="3.8" rx="0.85" fill="#1c8174" stroke="none" stroke-width="1.9"/>
+<rect x="689.375" y="108" width="6.375" height="3.8" rx="0.85" fill="#8abeb8" stroke="none" stroke-width="1.9"/>
+<rect x="689.375" y="114" width="6.375" height="3.8" rx="0.85" fill="#b7d7d3" stroke="none" stroke-width="1.9"/>
+<rect x="689.375" y="120" width="6.375" height="3.8" rx="0.85" fill="#198073" stroke="none" stroke-width="1.9"/>
+<rect x="689.375" y="126" width="6.375" height="3.8" rx="0.85" fill="#93c3bd" stroke="none" stroke-width="1.9"/>
+<rect x="697.5" y="96" width="6.375" height="3.8" rx="0.85" fill="#d2e6e3" stroke="none" stroke-width="1.9"/>
+<rect x="697.5" y="102" width="6.375" height="3.8" rx="0.85" fill="#5da59c" stroke="none" stroke-width="1.9"/>
+<rect x="697.5" y="108" width="6.375" height="3.8" rx="0.85" fill="#29887c" stroke="none" stroke-width="1.9"/>
+<rect x="697.5" y="114" width="6.375" height="3.8" rx="0.85" fill="#c4dedb" stroke="none" stroke-width="1.9"/>
+<rect x="697.5" y="120" width="6.375" height="3.8" rx="0.85" fill="#87bcb6" stroke="none" stroke-width="1.9"/>
+<rect x="697.5" y="126" width="6.375" height="3.8" rx="0.85" fill="#187f72" stroke="none" stroke-width="1.9"/>
+<rect x="705.625" y="96" width="6.375" height="3.8" rx="0.85" fill="#acd1cc" stroke="none" stroke-width="1.9"/>
+<rect x="705.625" y="102" width="6.375" height="3.8" rx="0.85" fill="#b4d6d1" stroke="none" stroke-width="1.9"/>
+<rect x="705.625" y="108" width="6.375" height="3.8" rx="0.85" fill="#25867a" stroke="none" stroke-width="1.9"/>
+<rect x="705.625" y="114" width="6.375" height="3.8" rx="0.85" fill="#54a096" stroke="none" stroke-width="1.9"/>
+<rect x="705.625" y="120" width="6.375" height="3.8" rx="0.85" fill="#d1e6e3" stroke="none" stroke-width="1.9"/>
+<rect x="705.625" y="126" width="6.375" height="3.8" rx="0.85" fill="#71b0a8" stroke="none" stroke-width="1.9"/>
+<rect x="713.75" y="96" width="6.375" height="3.8" rx="0.85" fill="#63a9a0" stroke="none" stroke-width="1.9"/>
+<rect x="713.75" y="102" width="6.375" height="3.8" rx="0.85" fill="#d1e6e3" stroke="none" stroke-width="1.9"/>
+<rect x="713.75" y="108" width="6.375" height="3.8" rx="0.85" fill="#83bab3" stroke="none" stroke-width="1.9"/>
+<rect x="713.75" y="114" width="6.375" height="3.8" rx="0.85" fill="#187f72" stroke="none" stroke-width="1.9"/>
+<rect x="713.75" y="120" width="6.375" height="3.8" rx="0.85" fill="#69aca3" stroke="none" stroke-width="1.9"/>
+<rect x="713.75" y="126" width="6.375" height="3.8" rx="0.85" fill="#d2e6e3" stroke="none" stroke-width="1.9"/>
+<rect x="721.875" y="96" width="6.375" height="3.8" rx="0.85" fill="#25867a" stroke="none" stroke-width="1.9"/>
+<rect x="721.875" y="102" width="6.375" height="3.8" rx="0.85" fill="#99c7c1" stroke="none" stroke-width="1.9"/>
+<rect x="721.875" y="108" width="6.375" height="3.8" rx="0.85" fill="#d0e5e2" stroke="none" stroke-width="1.9"/>
+<rect x="721.875" y="114" width="6.375" height="3.8" rx="0.85" fill="#6eafa6" stroke="none" stroke-width="1.9"/>
+<rect x="721.875" y="120" width="6.375" height="3.8" rx="0.85" fill="#177e71" stroke="none" stroke-width="1.9"/>
+<rect x="721.875" y="126" width="6.375" height="3.8" rx="0.85" fill="#5da59c" stroke="none" stroke-width="1.9"/>
+<text x="528.177" y="163.26" fill="#263C53" font-size="19.9" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="182.647" lengthAdjust="spacingAndGlyphs">独说片段按 3 秒取窗</text>
+<text x="521.03" y="191.657" fill="#152B43" font-size="19.9" font-family="Consolas, Menlo, monospace" font-weight="normal" font-style="normal" textLength="196.94" lengthAdjust="spacingAndGlyphs">[48000] → [72,299]</text>
+<text x="531.121" y="222.76" fill="#263C53" font-size="19.9" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="176.758" lengthAdjust="spacingAndGlyphs">6 个阶段，统计池化</text>
+<text x="562.045" y="251.435" fill="#075F59" font-size="20.9" font-family="Consolas, Menlo, monospace" font-weight="bold" font-style="normal" textLength="114.909" lengthAdjust="spacingAndGlyphs">4032 → 192</text>
+<path d="M740 179 L767.24 179" fill="none" stroke="#087668" stroke-width="2.8"/>
+<path d="M776 179 L764 184.34 L764 173.66 Z" fill="#087668" stroke="none" stroke-width="0"/>
+<rect x="776" y="90" width="301" height="176" rx="7" fill="#FFFFFF" stroke="#087668" stroke-width="2"/>
+<rect x="777.7" y="91.7" width="297.6" height="45" rx="6" fill="#E0F4EF" stroke="none" stroke-width="1.9"/>
+<rect x="777.7" y="130" width="297.6" height="7" rx="0" fill="#E0F4EF" stroke="none" stroke-width="1.9"/>
+<text x="802.134" y="119.989" fill="#075F59" font-size="20.2" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="bold" font-style="normal" textLength="248.732" lengthAdjust="spacingAndGlyphs">条件输入 · T = 500 或 125</text>
+<text x="789" y="163.226" fill="#263C53" font-size="19.8" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="101.485" lengthAdjust="spacingAndGlyphs">Scene 场景</text>
+<text x="1006.82" y="162.157" fill="#075F59" font-size="20.8" font-family="Consolas, Menlo, monospace" font-weight="bold" font-style="normal" textLength="57.18" lengthAdjust="spacingAndGlyphs">[T,3]</text>
+<text x="789" y="192.976" fill="#263C53" font-size="19.8" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="79.2" lengthAdjust="spacingAndGlyphs">各路状态</text>
+<text x="983.948" y="191.907" fill="#075F59" font-size="20.8" font-family="Consolas, Menlo, monospace" font-weight="bold" font-style="normal" textLength="80.052" lengthAdjust="spacingAndGlyphs">[T,8,3]</text>
+<text x="789" y="222.726" fill="#263C53" font-size="19.8" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="39.6" lengthAdjust="spacingAndGlyphs">声纹</text>
+<text x="983.948" y="221.657" fill="#075F59" font-size="20.8" font-family="Consolas, Menlo, monospace" font-weight="bold" font-style="normal" textLength="80.052" lengthAdjust="spacingAndGlyphs">[8,192]</text>
+<text x="789" y="252.476" fill="#263C53" font-size="19.8" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="75.188" lengthAdjust="spacingAndGlyphs">置信度 c</text>
+<text x="1029.692" y="251.407" fill="#075F59" font-size="20.8" font-family="Consolas, Menlo, monospace" font-weight="bold" font-style="normal" textLength="34.308" lengthAdjust="spacingAndGlyphs">[8]</text>
+<text x="199" y="302.297" fill="#075F59" font-size="18.2" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="236.6" lengthAdjust="spacingAndGlyphs">场景三态为静音、独说、重叠</text>
+<path d="M920 266 L920 296" fill="none" stroke="#087668" stroke-width="2.55" stroke-dasharray="8 5"/>
+<path d="M920 296 L499 296 L499 320.7" fill="none" stroke="#087668" stroke-width="2.6" stroke-dasharray="8 5"/>
+<path d="M499 328 L494.55 318 L503.45 318 Z" fill="#087668" stroke="none" stroke-width="0"/>
+<path d="M920 296 L1339 296 L1339 320.7" fill="none" stroke="#087668" stroke-width="2.6" stroke-dasharray="8 5"/>
+<path d="M1339 328 L1334.55 318 L1343.45 318 Z" fill="#087668" stroke="none" stroke-width="0"/>
+<path d="M1119 296 L1119 320.7" fill="none" stroke="#087668" stroke-width="2.6" stroke-dasharray="8 5"/>
+<path d="M1119 328 L1114.55 318 L1123.45 318 Z" fill="#087668" stroke="none" stroke-width="0"/>
+<circle cx="920" cy="296" r="4.2" fill="#087668" stroke="none" stroke-width="2"/>
+<circle cx="1119" cy="296" r="4.2" fill="#087668" stroke="none" stroke-width="2"/>
+</g>
+<g id="a-output-turn">
+<rect x="1108" y="90" width="362" height="176" rx="7" fill="#FFFFFF" stroke="#8294A6" stroke-width="1.8"/>
+<text x="1188.2" y="121.75" fill="#152B43" font-size="22.4" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="bold" font-style="normal" textLength="201.6" lengthAdjust="spacingAndGlyphs">单个话轮的生成示例</text>
+<text x="1120" y="167.116" fill="#152B43" font-size="22" font-family="Consolas, Menlo, monospace" font-weight="normal" font-style="normal" textLength="72.574" lengthAdjust="spacingAndGlyphs">[4.16]</text>
+<rect x="1198" y="141" width="77" height="39" rx="4" fill="#E0F4EF" stroke="none" stroke-width="1.9"/>
+<text x="1204.199" y="167.533" fill="#075F59" font-size="23.5" font-family="Consolas, Menlo, monospace" font-weight="bold" font-style="normal" textLength="64.602" lengthAdjust="spacingAndGlyphs">[S02]</text>
+<text x="1295" y="166.92" fill="#152B43" font-size="20" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="40" lengthAdjust="spacingAndGlyphs">正文</text>
+<rect x="1356" y="141" width="101" height="39" rx="4" fill="#FDEBD9" stroke="none" stroke-width="1.9"/>
+<text x="1367.239" y="167.533" fill="#8D4113" font-size="23.5" font-family="Consolas, Menlo, monospace" font-weight="bold" font-style="normal" textLength="77.522" lengthAdjust="spacingAndGlyphs">[6.40]</text>
+<text x="1152.5" y="211.747" fill="#184A78" font-size="19.5" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="273" lengthAdjust="spacingAndGlyphs">起止时间与编号均由解码器生成</text>
+<text x="1161.802" y="247.747" fill="#184A78" font-size="19.5" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="254.395" lengthAdjust="spacingAndGlyphs">S02 代表本场会议的输出编号</text>
+<rect x="1510" y="90" width="244" height="176" rx="7" fill="#FFFFFF" stroke="#285F94" stroke-width="2"/>
+<rect x="1511.7" y="91.7" width="240.6" height="45" rx="6" fill="#E5F0FC" stroke="none" stroke-width="1.9"/>
+<rect x="1511.7" y="130" width="240.6" height="7" rx="0" fill="#E5F0FC" stroke="none" stroke-width="1.9"/>
+<text x="1575.75" y="120.785" fill="#184A78" font-size="22.5" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="bold" font-style="normal" textLength="112.5" lengthAdjust="spacingAndGlyphs">文本防重复</text>
+<text x="1533.147" y="162.984" fill="#263C53" font-size="19.1" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="197.706" lengthAdjust="spacingAndGlyphs">当前词嵌入压至 128 维</text>
+<text x="1548.298" y="192.734" fill="#263C53" font-size="19.1" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="167.405" lengthAdjust="spacingAndGlyphs">与近 32 个词元比较</text>
+<text x="1571.219" y="221.463" fill="#184A78" font-size="20.1" font-family="Consolas, Menlo, monospace" font-weight="bold" font-style="normal" textLength="121.562" lengthAdjust="spacingAndGlyphs">32 → 32 → 1</text>
+<text x="1526.95" y="252.234" fill="#263C53" font-size="19.1" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="210.1" lengthAdjust="spacingAndGlyphs">降低重复分数后取最大值</text>
+<path d="M1510 179 L1478.76 179" fill="none" stroke="#285F94" stroke-width="2.8"/>
+<path d="M1470 179 L1482 173.66 L1482 184.34 Z" fill="#285F94" stroke="none" stroke-width="0"/>
+<path d="M1576 328 L1576 274.76" fill="none" stroke="#285F94" stroke-width="2.8"/>
+<path d="M1576 266 L1581.34 278 L1570.66 278 Z" fill="#285F94" stroke="none" stroke-width="0"/>
+<text x="1600" y="302.436" fill="#184A78" font-size="18.6" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="111.6" lengthAdjust="spacingAndGlyphs">下一词元分数</text>
+</g>
+<g id="a-speech-trunk">
+<rect x="198" y="328" width="181" height="173" rx="7" fill="#FFFFFF" stroke="#285F94" stroke-width="2"/>
+<rect x="199.7" y="329.7" width="177.6" height="40" rx="6" fill="#E5F0FC" stroke="none" stroke-width="1.9"/>
+<rect x="199.7" y="363" width="177.6" height="7" rx="0" fill="#E5F0FC" stroke="none" stroke-width="1.9"/>
+<text x="222.416" y="355.224" fill="#184A78" font-size="20.5" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-style="normal" textLength="132.169" lengthAdjust="spacingAndGlyphs">Whisper 1–16</text>
+<text x="234.889" y="393.036" fill="#263C53" font-size="18.6" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="107.222" lengthAdjust="spacingAndGlyphs">补齐至 30 秒</text>
+<text x="242.481" y="415.971" fill="#152B43" font-size="18.6" font-family="Consolas, Menlo, monospace" font-weight="normal" font-style="normal" textLength="92.037" lengthAdjust="spacingAndGlyphs">[80,3000]</text>
+<text x="228.341" y="441.436" fill="#263C53" font-size="18.6" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="120.319" lengthAdjust="spacingAndGlyphs">卷积步长 1、2</text>
+<text x="232.255" y="464.371" fill="#152B43" font-size="18.6" font-family="Consolas, Menlo, monospace" font-weight="normal" font-style="normal" textLength="112.49" lengthAdjust="spacingAndGlyphs">[1500,1024]</text>
+<text x="238.735" y="489.836" fill="#263C53" font-size="18.6" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="99.53" lengthAdjust="spacingAndGlyphs">有效 500 帧</text>
+<path d="M379 414 L405.97 414" fill="none" stroke="#285F94" stroke-width="2.9"/>
+<path d="M414 414 L403 418.895 L403 409.105 Z" fill="#285F94" stroke="none" stroke-width="0"/>
+<rect x="414" y="328" width="175" height="173" rx="7" fill="#FFFFFF" stroke="#087668" stroke-width="2"/>
+<rect x="415.7" y="329.7" width="171.6" height="40" rx="6" fill="#E0F4EF" stroke="none" stroke-width="1.9"/>
+<rect x="415.7" y="363" width="171.6" height="7" rx="0" fill="#E0F4EF" stroke="none" stroke-width="1.9"/>
+<text x="445.681" y="355.224" fill="#075F59" font-size="20.5" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-style="normal" textLength="111.639" lengthAdjust="spacingAndGlyphs">20 ms FiLM</text>
+<text x="442.231" y="392.049" fill="#075F59" font-size="19.6" font-family="Consolas, Menlo, monospace" font-weight="bold" font-style="normal" textLength="118.538" lengthAdjust="spacingAndGlyphs">[500,8,384]</text>
+<text x="444.043" y="417.236" fill="#263C53" font-size="18.6" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="114.915" lengthAdjust="spacingAndGlyphs">拼接 3 维场景</text>
+<text x="450.368" y="440.171" fill="#152B43" font-size="18.6" font-family="Consolas, Menlo, monospace" font-weight="normal" font-style="normal" textLength="102.264" lengthAdjust="spacingAndGlyphs">3075 → 768</text>
+<text x="456.094" y="465.636" fill="#263C53" font-size="18.6" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="90.811" lengthAdjust="spacingAndGlyphs">3 个时序块</text>
+<text x="447.619" y="488.849" fill="#075F59" font-size="19.6" font-family="Consolas, Menlo, monospace" font-weight="bold" font-style="normal" textLength="107.762" lengthAdjust="spacingAndGlyphs">[500,1024]</text>
+<path d="M589 414 L615.97 414" fill="none" stroke="#285F94" stroke-width="2.9"/>
+<path d="M624 414 L613 418.895 L613 409.105 Z" fill="#285F94" stroke="none" stroke-width="0"/>
+<rect x="624" y="328" width="175" height="173" rx="7" fill="#FFFFFF" stroke="#285F94" stroke-width="2"/>
+<rect x="625.7" y="329.7" width="171.6" height="40" rx="6" fill="#E5F0FC" stroke="none" stroke-width="1.9"/>
+<rect x="625.7" y="363" width="171.6" height="7" rx="0" fill="#E5F0FC" stroke="none" stroke-width="1.9"/>
+<text x="639.715" y="355.224" fill="#184A78" font-size="20.5" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-style="normal" textLength="143.57" lengthAdjust="spacingAndGlyphs">Whisper 17–24</text>
+<text x="646.981" y="393.036" fill="#263C53" font-size="18.6" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="129.038" lengthAdjust="spacingAndGlyphs">回填至 1500 帧</text>
+<text x="653.18" y="417.236" fill="#263C53" font-size="18.6" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="116.641" lengthAdjust="spacingAndGlyphs">16 头 × 64 维</text>
+<text x="649.733" y="441.436" fill="#263C53" font-size="18.6" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="123.534" lengthAdjust="spacingAndGlyphs">前馈宽度 4096</text>
+<text x="674.3" y="465.636" fill="#263C53" font-size="18.6" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="74.4" lengthAdjust="spacingAndGlyphs">取有效帧</text>
+<text x="657.619" y="488.849" fill="#184A78" font-size="19.6" font-family="Consolas, Menlo, monospace" font-weight="bold" font-style="normal" textLength="107.762" lengthAdjust="spacingAndGlyphs">[500,1024]</text>
+<path d="M799 414 L825.97 414" fill="none" stroke="#285F94" stroke-width="2.9"/>
+<path d="M834 414 L823 418.895 L823 409.105 Z" fill="#285F94" stroke="none" stroke-width="0"/>
+<rect x="834" y="328" width="172" height="173" rx="7" fill="#FFFFFF" stroke="#285F94" stroke-width="2"/>
+<rect x="835.7" y="329.7" width="168.6" height="40" rx="6" fill="#E5F0FC" stroke="none" stroke-width="1.9"/>
+<rect x="835.7" y="363" width="168.6" height="7" rx="0" fill="#E5F0FC" stroke="none" stroke-width="1.9"/>
+<text x="865.902" y="355.224" fill="#184A78" font-size="20.5" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-style="normal" textLength="108.196" lengthAdjust="spacingAndGlyphs">VQAdaptor</text>
+<text x="871.843" y="393.036" fill="#263C53" font-size="18.6" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="96.315" lengthAdjust="spacingAndGlyphs">每 4 帧拼接</text>
+<text x="868.868" y="415.971" fill="#152B43" font-size="18.6" font-family="Consolas, Menlo, monospace" font-weight="normal" font-style="normal" textLength="102.264" lengthAdjust="spacingAndGlyphs">[125,4096]</text>
+<text x="857.738" y="441.436" fill="#263C53" font-size="18.6" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="124.524" lengthAdjust="spacingAndGlyphs">线性层 → SiLU</text>
+<text x="864.963" y="465.636" fill="#263C53" font-size="18.6" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="110.074" lengthAdjust="spacingAndGlyphs">线性层 → LN</text>
+<text x="866.119" y="488.849" fill="#184A78" font-size="19.6" font-family="Consolas, Menlo, monospace" font-weight="bold" font-style="normal" textLength="107.762" lengthAdjust="spacingAndGlyphs">[125,1024]</text>
+<path d="M1006 414 L1037.97 414" fill="none" stroke="#285F94" stroke-width="2.9"/>
+<path d="M1046 414 L1035 418.895 L1035 409.105 Z" fill="#285F94" stroke="none" stroke-width="0"/>
+<rect x="1046" y="328" width="149" height="173" rx="7" fill="#FFFFFF" stroke="#087668" stroke-width="2"/>
+<rect x="1047.7" y="329.7" width="145.6" height="40" rx="6" fill="#E0F4EF" stroke="none" stroke-width="1.9"/>
+<rect x="1047.7" y="363" width="145.6" height="7" rx="0" fill="#E0F4EF" stroke="none" stroke-width="1.9"/>
+<text x="1064.681" y="355.224" fill="#075F59" font-size="20.5" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-style="normal" textLength="111.639" lengthAdjust="spacingAndGlyphs">80 ms FiLM</text>
+<text x="1061.231" y="392.049" fill="#075F59" font-size="19.6" font-family="Consolas, Menlo, monospace" font-weight="bold" font-style="normal" textLength="118.538" lengthAdjust="spacingAndGlyphs">[125,8,384]</text>
+<text x="1063.043" y="417.236" fill="#263C53" font-size="18.6" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="114.915" lengthAdjust="spacingAndGlyphs">拼接 3 维场景</text>
+<text x="1069.368" y="440.171" fill="#152B43" font-size="18.6" font-family="Consolas, Menlo, monospace" font-weight="normal" font-style="normal" textLength="102.264" lengthAdjust="spacingAndGlyphs">3075 → 768</text>
+<text x="1075.094" y="465.636" fill="#263C53" font-size="18.6" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="90.811" lengthAdjust="spacingAndGlyphs">4 个时序块</text>
+<text x="1066.619" y="488.849" fill="#075F59" font-size="19.6" font-family="Consolas, Menlo, monospace" font-weight="bold" font-style="normal" textLength="107.762" lengthAdjust="spacingAndGlyphs">[125,1024]</text>
+<path d="M1195 414 L1233.97 414" fill="none" stroke="#285F94" stroke-width="2.9"/>
+<path d="M1242 414 L1231 418.895 L1231 409.105 Z" fill="#285F94" stroke="none" stroke-width="0"/>
+<rect x="1242" y="328" width="199" height="173" rx="7" fill="#FFFFFF" stroke="#AE531C" stroke-width="2"/>
+<rect x="1243.7" y="329.7" width="195.6" height="40" rx="6" fill="#FDEBD9" stroke="none" stroke-width="1.9"/>
+<rect x="1243.7" y="363" width="195.6" height="7" rx="0" fill="#FDEBD9" stroke="none" stroke-width="1.9"/>
+<text x="1276.567" y="355.224" fill="#8D4113" font-size="20.5" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-style="normal" textLength="129.867" lengthAdjust="spacingAndGlyphs">AcousticSkip</text>
+<text x="1273.135" y="393.036" fill="#263C53" font-size="18.6" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="136.73" lengthAdjust="spacingAndGlyphs">三路 128 维表示</text>
+<text x="1304.3" y="417.236" fill="#263C53" font-size="18.6" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="74.4" lengthAdjust="spacingAndGlyphs">逐维融合</text>
+<text x="1296.094" y="441.436" fill="#263C53" font-size="18.6" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="90.811" lengthAdjust="spacingAndGlyphs">2 个时序块</text>
+<text x="1277.113" y="465.636" fill="#263C53" font-size="18.6" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="128.774" lengthAdjust="spacingAndGlyphs">加回晚期输出 B</text>
+<text x="1287.619" y="488.849" fill="#8D4113" font-size="19.6" font-family="Consolas, Menlo, monospace" font-weight="bold" font-style="normal" textLength="107.762" lengthAdjust="spacingAndGlyphs">[125,1024]</text>
+<path d="M1441 414 L1467.97 414" fill="none" stroke="#285F94" stroke-width="2.9"/>
+<path d="M1476 414 L1465 418.895 L1465 409.105 Z" fill="#285F94" stroke="none" stroke-width="0"/>
+<rect x="1476" y="328" width="214" height="173" rx="7" fill="#FFFFFF" stroke="#285F94" stroke-width="2"/>
+<rect x="1477.7" y="329.7" width="210.6" height="40" rx="6" fill="#E5F0FC" stroke="none" stroke-width="1.9"/>
+<rect x="1477.7" y="363" width="210.6" height="7" rx="0" fill="#E5F0FC" stroke="none" stroke-width="1.9"/>
+<text x="1510.399" y="355.593" fill="#184A78" font-size="20.5" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="bold" font-style="normal" textLength="145.202" lengthAdjust="spacingAndGlyphs">Qwen3 · 28 层</text>
+<text x="1514.635" y="393.036" fill="#263C53" font-size="18.6" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="136.73" lengthAdjust="spacingAndGlyphs">前缀 214 个位置</text>
+<text x="1531.868" y="415.971" fill="#152B43" font-size="18.6" font-family="Consolas, Menlo, monospace" font-weight="normal" font-style="normal" textLength="102.264" lengthAdjust="spacingAndGlyphs">[214,1024]</text>
+<text x="1517.9" y="441.436" fill="#263C53" font-size="18.6" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="130.2" lengthAdjust="spacingAndGlyphs">取最后一个位置</text>
+<text x="1545.8" y="465.636" fill="#263C53" font-size="18.6" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="74.4" lengthAdjust="spacingAndGlyphs">词表投影</text>
+<text x="1529.119" y="488.849" fill="#184A78" font-size="19.6" font-family="Consolas, Menlo, monospace" font-weight="bold" font-style="normal" textLength="107.762" lengthAdjust="spacingAndGlyphs">[1,151936]</text>
+<circle cx="397" cy="414" r="4.6" fill="#AE531C" stroke="none" stroke-width="2"/>
+<circle cx="1025" cy="414" r="4.6" fill="#AE531C" stroke="none" stroke-width="2"/>
+<path d="M397 414 L397 556 L1388 556 L1388 508.3" fill="none" stroke="#AE531C" stroke-width="2.4"/>
+<path d="M1388 501 L1392.45 511 L1383.55 511 Z" fill="#AE531C" stroke="none" stroke-width="0"/>
+<rect x="507.829" y="545.472" width="508.341" height="21.056" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.9"/>
+<text x="517.829" y="562.505" fill="#8D4113" font-size="18.8" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="488.341" lengthAdjust="spacingAndGlyphs">第 16 层适配前取出，四帧均值  [500,1024] → [125,1024]</text>
+<path d="M1025 414 L1025 527 L1291 527 L1291 508.3" fill="none" stroke="#AE531C" stroke-width="2.35"/>
+<path d="M1291 501 L1295.45 511 L1286.55 511 Z" fill="#AE531C" stroke="none" stroke-width="0"/>
+<rect x="1060.867" y="516.472" width="108.265" height="21.056" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.9"/>
+<text x="1068.867" y="533.505" fill="#8D4113" font-size="18.8" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="92.265" lengthAdjust="spacingAndGlyphs">投影特征 P</text>
+<path d="M32 591 L1768 591" fill="none" stroke="#BCCAD7" stroke-width="1.9"/>
+</g>
+<g id="b-speaker-wise-film">
+<text x="30" y="637.367" fill="#152B43" font-size="29" font-family="Georgia, Times New Roman, serif" font-weight="bold" font-style="normal" textLength="44.633" lengthAdjust="spacingAndGlyphs">(b)</text>
+<text x="88" y="638.034" fill="#152B43" font-size="29" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="bold" font-style="normal" textLength="348.722" lengthAdjust="spacingAndGlyphs">逐路 FiLM 调制与时序融合</text>
+<text x="1078.99" y="636.128" fill="#075F59" font-size="20.6" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="685.01" lengthAdjust="spacingAndGlyphs">两处适配器结构相同、参数独立。20 ms 取 T = 500，80 ms 取 T = 125。</text>
+<rect x="33" y="684" width="311" height="95" rx="7" fill="#FFFFFF" stroke="#285F94" stroke-width="2"/>
+<rect x="34.7" y="685.7" width="307.6" height="32" rx="6" fill="#E5F0FC" stroke="none" stroke-width="1.9"/>
+<rect x="34.7" y="711" width="307.6" height="7" rx="0" fill="#E5F0FC" stroke="none" stroke-width="1.9"/>
+<text x="136.021" y="707.766" fill="#184A78" font-size="21" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="bold" font-style="normal" textLength="104.959" lengthAdjust="spacingAndGlyphs">声学特征 X</text>
+<text x="67.14" y="741.755" fill="#263C53" font-size="18.8" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="242.72" lengthAdjust="spacingAndGlyphs">LN 与线性投影  1024 → 384</text>
+<text x="87.015" y="767.601" fill="#184A78" font-size="19.8" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="bold" font-style="normal" textLength="202.969" lengthAdjust="spacingAndGlyphs">[T,1,384]  广播到 8 路</text>
+<rect x="33" y="800" width="311" height="145" rx="7" fill="#FFFFFF" stroke="#087668" stroke-width="2"/>
+<rect x="34.7" y="801.7" width="307.6" height="36" rx="6" fill="#E0F4EF" stroke="none" stroke-width="1.9"/>
+<rect x="34.7" y="831" width="307.6" height="7" rx="0" fill="#E0F4EF" stroke="none" stroke-width="1.9"/>
+<text x="136.302" y="825.766" fill="#075F59" font-size="21" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="bold" font-style="normal" textLength="104.395" lengthAdjust="spacingAndGlyphs">各路条件 C</text>
+<text x="84.239" y="861.026" fill="#263C53" font-size="18.5" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="208.522" lengthAdjust="spacingAndGlyphs">状态与置信度 c 拼成 4 维</text>
+<text x="76.868" y="885.276" fill="#263C53" font-size="18.5" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="223.265" lengthAdjust="spacingAndGlyphs">4 → 384，加 c × 声纹投影</text>
+<text x="98.755" y="909.526" fill="#263C53" font-size="18.5" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="179.49" lengthAdjust="spacingAndGlyphs">声纹投影  192 → 384</text>
+<text x="140.255" y="932.796" fill="#075F59" font-size="19.5" font-family="Consolas, Menlo, monospace" font-weight="bold" font-style="normal" textLength="96.491" lengthAdjust="spacingAndGlyphs">[T,8,384]</text>
+<path d="M344 731 L365 731 L365 768 L378.7 768" fill="none" stroke="#285F94" stroke-width="2.6"/>
+<path d="M386 768 L376 772.45 L376 763.55 Z" fill="#285F94" stroke="none" stroke-width="0"/>
+<path d="M344 871 L365 871 L365 840 L378.7 840" fill="none" stroke="#087668" stroke-width="2.6" stroke-dasharray="6 4"/>
+<path d="M386 840 L376 844.45 L376 835.55 Z" fill="#087668" stroke="none" stroke-width="0"/>
+<rect x="386" y="684" width="321" height="261" rx="7" fill="#F0F9F6" stroke="#087668" stroke-width="2"/>
+<text x="469" y="713.612" fill="#075F59" font-size="22" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="bold" font-style="normal" textLength="154" lengthAdjust="spacingAndGlyphs">调制后保留八路</text>
+<text x="438.395" y="747.816" fill="#263C53" font-size="19.7" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="215.209" lengthAdjust="spacingAndGlyphs">C 经 GELU，384 → 768</text>
+<text x="408.42" y="778.609" fill="#263C53" font-size="19.1" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="275.159" lengthAdjust="spacingAndGlyphs">拆成增益 γ 和偏移 β，各 384 维</text>
+<rect x="413" y="799" width="267" height="8.645" rx="1" fill="#eae5f1" stroke="none" stroke-width="1.9"/>
+<rect x="413" y="799" width="11.014" height="8.645" rx="0.65" fill="#714fa2" stroke="none" stroke-width="1.9"/>
+<rect x="425.714" y="799" width="11.014" height="8.645" rx="0.65" fill="#7351a3" stroke="none" stroke-width="1.9"/>
+<rect x="438.429" y="799" width="11.014" height="8.645" rx="0.65" fill="#7757a6" stroke="none" stroke-width="1.9"/>
+<rect x="451.143" y="799" width="11.014" height="8.645" rx="0.65" fill="#7e5fab" stroke="none" stroke-width="1.9"/>
+<rect x="463.857" y="799" width="11.014" height="8.645" rx="0.65" fill="#876ab0" stroke="none" stroke-width="1.9"/>
+<rect x="476.571" y="799" width="11.014" height="8.645" rx="0.65" fill="#896cb1" stroke="none" stroke-width="1.9"/>
+<rect x="489.286" y="799" width="11.014" height="8.645" rx="0.65" fill="#cbbfdd" stroke="none" stroke-width="1.9"/>
+<rect x="502" y="799" width="11.014" height="8.645" rx="0.65" fill="#c4b6d8" stroke="none" stroke-width="1.9"/>
+<rect x="514.714" y="799" width="11.014" height="8.645" rx="0.65" fill="#bfafd5" stroke="none" stroke-width="1.9"/>
+<rect x="527.429" y="799" width="11.014" height="8.645" rx="0.65" fill="#bdadd3" stroke="none" stroke-width="1.9"/>
+<rect x="540.143" y="799" width="11.014" height="8.645" rx="0.65" fill="#beaed4" stroke="none" stroke-width="1.9"/>
+<rect x="552.857" y="799" width="11.014" height="8.645" rx="0.65" fill="#c2b3d7" stroke="none" stroke-width="1.9"/>
+<rect x="565.571" y="799" width="11.014" height="8.645" rx="0.65" fill="#c8bbdb" stroke="none" stroke-width="1.9"/>
+<rect x="578.286" y="799" width="11.014" height="8.645" rx="0.65" fill="#d0c5e0" stroke="none" stroke-width="1.9"/>
+<rect x="591" y="799" width="11.014" height="8.645" rx="0.65" fill="#d6cce4" stroke="none" stroke-width="1.9"/>
+<rect x="603.714" y="799" width="11.014" height="8.645" rx="0.65" fill="#cdc1de" stroke="none" stroke-width="1.9"/>
+<rect x="616.429" y="799" width="11.014" height="8.645" rx="0.65" fill="#c5b7d9" stroke="none" stroke-width="1.9"/>
+<rect x="629.143" y="799" width="11.014" height="8.645" rx="0.65" fill="#c0b0d5" stroke="none" stroke-width="1.9"/>
+<rect x="641.857" y="799" width="11.014" height="8.645" rx="0.65" fill="#bdadd4" stroke="none" stroke-width="1.9"/>
+<rect x="654.571" y="799" width="11.014" height="8.645" rx="0.65" fill="#bdadd4" stroke="none" stroke-width="1.9"/>
+<rect x="667.286" y="799" width="11.014" height="8.645" rx="0.65" fill="#c1b2d6" stroke="none" stroke-width="1.9"/>
+<rect x="413" y="810.375" width="267" height="8.645" rx="1" fill="#e5edf5" stroke="none" stroke-width="1.9"/>
+<rect x="413" y="810.375" width="11.014" height="8.645" rx="0.65" fill="#c3d4e8" stroke="none" stroke-width="1.9"/>
+<rect x="425.714" y="810.375" width="11.014" height="8.645" rx="0.65" fill="#bacee4" stroke="none" stroke-width="1.9"/>
+<rect x="438.429" y="810.375" width="11.014" height="8.645" rx="0.65" fill="#b2c8e1" stroke="none" stroke-width="1.9"/>
+<rect x="451.143" y="810.375" width="11.014" height="8.645" rx="0.65" fill="#afc6e0" stroke="none" stroke-width="1.9"/>
+<rect x="463.857" y="810.375" width="11.014" height="8.645" rx="0.65" fill="#5284bb" stroke="none" stroke-width="1.9"/>
+<rect x="476.571" y="810.375" width="11.014" height="8.645" rx="0.65" fill="#5687bd" stroke="none" stroke-width="1.9"/>
+<rect x="489.286" y="810.375" width="11.014" height="8.645" rx="0.65" fill="#5d8cc0" stroke="none" stroke-width="1.9"/>
+<rect x="502" y="810.375" width="11.014" height="8.645" rx="0.65" fill="#6793c3" stroke="none" stroke-width="1.9"/>
+<rect x="514.714" y="810.375" width="11.014" height="8.645" rx="0.65" fill="#729bc8" stroke="none" stroke-width="1.9"/>
+<rect x="527.429" y="810.375" width="11.014" height="8.645" rx="0.65" fill="#6994c4" stroke="none" stroke-width="1.9"/>
+<rect x="540.143" y="810.375" width="11.014" height="8.645" rx="0.65" fill="#5f8dc0" stroke="none" stroke-width="1.9"/>
+<rect x="552.857" y="810.375" width="11.014" height="8.645" rx="0.65" fill="#b4c9e1" stroke="none" stroke-width="1.9"/>
+<rect x="565.571" y="810.375" width="11.014" height="8.645" rx="0.65" fill="#afc6e0" stroke="none" stroke-width="1.9"/>
+<rect x="578.286" y="810.375" width="11.014" height="8.645" rx="0.65" fill="#aec5df" stroke="none" stroke-width="1.9"/>
+<rect x="591" y="810.375" width="11.014" height="8.645" rx="0.65" fill="#b1c8e1" stroke="none" stroke-width="1.9"/>
+<rect x="603.714" y="810.375" width="11.014" height="8.645" rx="0.65" fill="#b8cce3" stroke="none" stroke-width="1.9"/>
+<rect x="616.429" y="810.375" width="11.014" height="8.645" rx="0.65" fill="#c1d3e7" stroke="none" stroke-width="1.9"/>
+<rect x="629.143" y="810.375" width="11.014" height="8.645" rx="0.65" fill="#ccdaeb" stroke="none" stroke-width="1.9"/>
+<rect x="641.857" y="810.375" width="11.014" height="8.645" rx="0.65" fill="#c7d7e9" stroke="none" stroke-width="1.9"/>
+<rect x="654.571" y="810.375" width="11.014" height="8.645" rx="0.65" fill="#bdd0e5" stroke="none" stroke-width="1.9"/>
+<rect x="667.286" y="810.375" width="11.014" height="8.645" rx="0.65" fill="#b5cae2" stroke="none" stroke-width="1.9"/>
+<rect x="413" y="821.75" width="267" height="8.645" rx="1" fill="#dcecea" stroke="none" stroke-width="1.9"/>
+<rect x="413" y="821.75" width="11.014" height="8.645" rx="0.65" fill="#9ec9c4" stroke="none" stroke-width="1.9"/>
+<rect x="425.714" y="821.75" width="11.014" height="8.645" rx="0.65" fill="#aad0cb" stroke="none" stroke-width="1.9"/>
+<rect x="438.429" y="821.75" width="11.014" height="8.645" rx="0.65" fill="#b8d8d4" stroke="none" stroke-width="1.9"/>
+<rect x="451.143" y="821.75" width="11.014" height="8.645" rx="0.65" fill="#b6d7d2" stroke="none" stroke-width="1.9"/>
+<rect x="463.857" y="821.75" width="11.014" height="8.645" rx="0.65" fill="#a8cfca" stroke="none" stroke-width="1.9"/>
+<rect x="476.571" y="821.75" width="11.014" height="8.645" rx="0.65" fill="#9dc8c3" stroke="none" stroke-width="1.9"/>
+<rect x="489.286" y="821.75" width="11.014" height="8.645" rx="0.65" fill="#95c4be" stroke="none" stroke-width="1.9"/>
+<rect x="502" y="821.75" width="11.014" height="8.645" rx="0.65" fill="#92c3bd" stroke="none" stroke-width="1.9"/>
+<rect x="514.714" y="821.75" width="11.014" height="8.645" rx="0.65" fill="#95c4be" stroke="none" stroke-width="1.9"/>
+<rect x="527.429" y="821.75" width="11.014" height="8.645" rx="0.65" fill="#9cc8c3" stroke="none" stroke-width="1.9"/>
+<rect x="540.143" y="821.75" width="11.014" height="8.645" rx="0.65" fill="#2c8a7e" stroke="none" stroke-width="1.9"/>
+<rect x="552.857" y="821.75" width="11.014" height="8.645" rx="0.65" fill="#3a9286" stroke="none" stroke-width="1.9"/>
+<rect x="565.571" y="821.75" width="11.014" height="8.645" rx="0.65" fill="#b9d8d4" stroke="none" stroke-width="1.9"/>
+<rect x="578.286" y="821.75" width="11.014" height="8.645" rx="0.65" fill="#abd0cb" stroke="none" stroke-width="1.9"/>
+<rect x="591" y="821.75" width="11.014" height="8.645" rx="0.65" fill="#9fc9c4" stroke="none" stroke-width="1.9"/>
+<rect x="603.714" y="821.75" width="11.014" height="8.645" rx="0.65" fill="#96c5bf" stroke="none" stroke-width="1.9"/>
+<rect x="616.429" y="821.75" width="11.014" height="8.645" rx="0.65" fill="#92c3bd" stroke="none" stroke-width="1.9"/>
+<rect x="629.143" y="821.75" width="11.014" height="8.645" rx="0.65" fill="#94c4be" stroke="none" stroke-width="1.9"/>
+<rect x="641.857" y="821.75" width="11.014" height="8.645" rx="0.65" fill="#9ac7c1" stroke="none" stroke-width="1.9"/>
+<rect x="654.571" y="821.75" width="11.014" height="8.645" rx="0.65" fill="#a5cdc8" stroke="none" stroke-width="1.9"/>
+<rect x="667.286" y="821.75" width="11.014" height="8.645" rx="0.65" fill="#b2d5d0" stroke="none" stroke-width="1.9"/>
+<rect x="413" y="833.125" width="267" height="8.645" rx="1" fill="#eee9f4" stroke="none" stroke-width="1.9"/>
+<rect x="413" y="833.125" width="11.014" height="8.645" rx="0.65" fill="#ccbddf" stroke="none" stroke-width="1.9"/>
+<rect x="425.714" y="833.125" width="11.014" height="8.645" rx="0.65" fill="#cabbde" stroke="none" stroke-width="1.9"/>
+<rect x="438.429" y="833.125" width="11.014" height="8.645" rx="0.65" fill="#cabbde" stroke="none" stroke-width="1.9"/>
+<rect x="451.143" y="833.125" width="11.014" height="8.645" rx="0.65" fill="#cdbfe0" stroke="none" stroke-width="1.9"/>
+<rect x="463.857" y="833.125" width="11.014" height="8.645" rx="0.65" fill="#d2c5e3" stroke="none" stroke-width="1.9"/>
+<rect x="476.571" y="833.125" width="11.014" height="8.645" rx="0.65" fill="#d9cee7" stroke="none" stroke-width="1.9"/>
+<rect x="489.286" y="833.125" width="11.014" height="8.645" rx="0.65" fill="#dfd6eb" stroke="none" stroke-width="1.9"/>
+<rect x="502" y="833.125" width="11.014" height="8.645" rx="0.65" fill="#d8cce6" stroke="none" stroke-width="1.9"/>
+<rect x="514.714" y="833.125" width="11.014" height="8.645" rx="0.65" fill="#d1c4e2" stroke="none" stroke-width="1.9"/>
+<rect x="527.429" y="833.125" width="11.014" height="8.645" rx="0.65" fill="#cdbedf" stroke="none" stroke-width="1.9"/>
+<rect x="540.143" y="833.125" width="11.014" height="8.645" rx="0.65" fill="#cabbde" stroke="none" stroke-width="1.9"/>
+<rect x="552.857" y="833.125" width="11.014" height="8.645" rx="0.65" fill="#8e6db8" stroke="none" stroke-width="1.9"/>
+<rect x="565.571" y="833.125" width="11.014" height="8.645" rx="0.65" fill="#9070b9" stroke="none" stroke-width="1.9"/>
+<rect x="578.286" y="833.125" width="11.014" height="8.645" rx="0.65" fill="#9576bc" stroke="none" stroke-width="1.9"/>
+<rect x="591" y="833.125" width="11.014" height="8.645" rx="0.65" fill="#9b7ec0" stroke="none" stroke-width="1.9"/>
+<rect x="603.714" y="833.125" width="11.014" height="8.645" rx="0.65" fill="#a287c5" stroke="none" stroke-width="1.9"/>
+<rect x="616.429" y="833.125" width="11.014" height="8.645" rx="0.65" fill="#9d80c1" stroke="none" stroke-width="1.9"/>
+<rect x="629.143" y="833.125" width="11.014" height="8.645" rx="0.65" fill="#9678bd" stroke="none" stroke-width="1.9"/>
+<rect x="641.857" y="833.125" width="11.014" height="8.645" rx="0.65" fill="#9171ba" stroke="none" stroke-width="1.9"/>
+<rect x="654.571" y="833.125" width="11.014" height="8.645" rx="0.65" fill="#8e6db8" stroke="none" stroke-width="1.9"/>
+<rect x="667.286" y="833.125" width="11.014" height="8.645" rx="0.65" fill="#cabade" stroke="none" stroke-width="1.9"/>
+<rect x="413" y="844.5" width="267" height="8.645" rx="1" fill="#e1e9f0" stroke="none" stroke-width="1.9"/>
+<rect x="413" y="844.5" width="11.014" height="8.645" rx="0.65" fill="#c4d3e1" stroke="none" stroke-width="1.9"/>
+<rect x="425.714" y="844.5" width="11.014" height="8.645" rx="0.65" fill="#bdcede" stroke="none" stroke-width="1.9"/>
+<rect x="438.429" y="844.5" width="11.014" height="8.645" rx="0.65" fill="#4675a3" stroke="none" stroke-width="1.9"/>
+<rect x="451.143" y="844.5" width="11.014" height="8.645" rx="0.65" fill="#3c6e9e" stroke="none" stroke-width="1.9"/>
+<rect x="463.857" y="844.5" width="11.014" height="8.645" rx="0.65" fill="#a2bad1" stroke="none" stroke-width="1.9"/>
+<rect x="476.571" y="844.5" width="11.014" height="8.645" rx="0.65" fill="#a0b9d0" stroke="none" stroke-width="1.9"/>
+<rect x="489.286" y="844.5" width="11.014" height="8.645" rx="0.65" fill="#a3bbd1" stroke="none" stroke-width="1.9"/>
+<rect x="502" y="844.5" width="11.014" height="8.645" rx="0.65" fill="#aac0d5" stroke="none" stroke-width="1.9"/>
+<rect x="514.714" y="844.5" width="11.014" height="8.645" rx="0.65" fill="#b5c8da" stroke="none" stroke-width="1.9"/>
+<rect x="527.429" y="844.5" width="11.014" height="8.645" rx="0.65" fill="#c1d1e0" stroke="none" stroke-width="1.9"/>
+<rect x="540.143" y="844.5" width="11.014" height="8.645" rx="0.65" fill="#c0d0e0" stroke="none" stroke-width="1.9"/>
+<rect x="552.857" y="844.5" width="11.014" height="8.645" rx="0.65" fill="#b4c7d9" stroke="none" stroke-width="1.9"/>
+<rect x="565.571" y="844.5" width="11.014" height="8.645" rx="0.65" fill="#aabfd4" stroke="none" stroke-width="1.9"/>
+<rect x="578.286" y="844.5" width="11.014" height="8.645" rx="0.65" fill="#a3bad1" stroke="none" stroke-width="1.9"/>
+<rect x="591" y="844.5" width="11.014" height="8.645" rx="0.65" fill="#a0b9d0" stroke="none" stroke-width="1.9"/>
+<rect x="603.714" y="844.5" width="11.014" height="8.645" rx="0.65" fill="#a2bad1" stroke="none" stroke-width="1.9"/>
+<rect x="616.429" y="844.5" width="11.014" height="8.645" rx="0.65" fill="#a9bfd4" stroke="none" stroke-width="1.9"/>
+<rect x="629.143" y="844.5" width="11.014" height="8.645" rx="0.65" fill="#b2c6d9" stroke="none" stroke-width="1.9"/>
+<rect x="641.857" y="844.5" width="11.014" height="8.645" rx="0.65" fill="#bfcfdf" stroke="none" stroke-width="1.9"/>
+<rect x="654.571" y="844.5" width="11.014" height="8.645" rx="0.65" fill="#c2d2e1" stroke="none" stroke-width="1.9"/>
+<rect x="667.286" y="844.5" width="11.014" height="8.645" rx="0.65" fill="#b6c9db" stroke="none" stroke-width="1.9"/>
+<rect x="413" y="855.875" width="267" height="8.645" rx="1" fill="#dcecea" stroke="none" stroke-width="1.9"/>
+<rect x="413" y="855.875" width="11.014" height="8.645" rx="0.65" fill="#94c4be" stroke="none" stroke-width="1.9"/>
+<rect x="425.714" y="855.875" width="11.014" height="8.645" rx="0.65" fill="#9bc7c2" stroke="none" stroke-width="1.9"/>
+<rect x="438.429" y="855.875" width="11.014" height="8.645" rx="0.65" fill="#a6cdc8" stroke="none" stroke-width="1.9"/>
+<rect x="451.143" y="855.875" width="11.014" height="8.645" rx="0.65" fill="#b3d5d1" stroke="none" stroke-width="1.9"/>
+<rect x="463.857" y="855.875" width="11.014" height="8.645" rx="0.65" fill="#bbd9d6" stroke="none" stroke-width="1.9"/>
+<rect x="476.571" y="855.875" width="11.014" height="8.645" rx="0.65" fill="#add1cd" stroke="none" stroke-width="1.9"/>
+<rect x="489.286" y="855.875" width="11.014" height="8.645" rx="0.65" fill="#a0cac5" stroke="none" stroke-width="1.9"/>
+<rect x="502" y="855.875" width="11.014" height="8.645" rx="0.65" fill="#97c5bf" stroke="none" stroke-width="1.9"/>
+<rect x="514.714" y="855.875" width="11.014" height="8.645" rx="0.65" fill="#177e71" stroke="none" stroke-width="1.9"/>
+<rect x="527.429" y="855.875" width="11.014" height="8.645" rx="0.65" fill="#187f72" stroke="none" stroke-width="1.9"/>
+<rect x="540.143" y="855.875" width="11.014" height="8.645" rx="0.65" fill="#1e8275" stroke="none" stroke-width="1.9"/>
+<rect x="552.857" y="855.875" width="11.014" height="8.645" rx="0.65" fill="#a3ccc7" stroke="none" stroke-width="1.9"/>
+<rect x="565.571" y="855.875" width="11.014" height="8.645" rx="0.65" fill="#b0d3cf" stroke="none" stroke-width="1.9"/>
+<rect x="578.286" y="855.875" width="11.014" height="8.645" rx="0.65" fill="#bedbd7" stroke="none" stroke-width="1.9"/>
+<rect x="591" y="855.875" width="11.014" height="8.645" rx="0.65" fill="#afd3ce" stroke="none" stroke-width="1.9"/>
+<rect x="603.714" y="855.875" width="11.014" height="8.645" rx="0.65" fill="#a2ccc6" stroke="none" stroke-width="1.9"/>
+<rect x="616.429" y="855.875" width="11.014" height="8.645" rx="0.65" fill="#99c6c0" stroke="none" stroke-width="1.9"/>
+<rect x="629.143" y="855.875" width="11.014" height="8.645" rx="0.65" fill="#93c3bd" stroke="none" stroke-width="1.9"/>
+<rect x="641.857" y="855.875" width="11.014" height="8.645" rx="0.65" fill="#93c3bd" stroke="none" stroke-width="1.9"/>
+<rect x="654.571" y="855.875" width="11.014" height="8.645" rx="0.65" fill="#98c6c0" stroke="none" stroke-width="1.9"/>
+<rect x="667.286" y="855.875" width="11.014" height="8.645" rx="0.65" fill="#a1cbc5" stroke="none" stroke-width="1.9"/>
+<rect x="413" y="867.25" width="267" height="8.645" rx="1" fill="#eae5f1" stroke="none" stroke-width="1.9"/>
+<rect x="413" y="867.25" width="11.014" height="8.645" rx="0.65" fill="#c7bada" stroke="none" stroke-width="1.9"/>
+<rect x="425.714" y="867.25" width="11.014" height="8.645" rx="0.65" fill="#c1b2d6" stroke="none" stroke-width="1.9"/>
+<rect x="438.429" y="867.25" width="11.014" height="8.645" rx="0.65" fill="#bdaed4" stroke="none" stroke-width="1.9"/>
+<rect x="451.143" y="867.25" width="11.014" height="8.645" rx="0.65" fill="#bdadd4" stroke="none" stroke-width="1.9"/>
+<rect x="463.857" y="867.25" width="11.014" height="8.645" rx="0.65" fill="#bfb0d5" stroke="none" stroke-width="1.9"/>
+<rect x="476.571" y="867.25" width="11.014" height="8.645" rx="0.65" fill="#c5b7d9" stroke="none" stroke-width="1.9"/>
+<rect x="489.286" y="867.25" width="11.014" height="8.645" rx="0.65" fill="#ccc0de" stroke="none" stroke-width="1.9"/>
+<rect x="502" y="867.25" width="11.014" height="8.645" rx="0.65" fill="#d5cbe4" stroke="none" stroke-width="1.9"/>
+<rect x="514.714" y="867.25" width="11.014" height="8.645" rx="0.65" fill="#d1c6e1" stroke="none" stroke-width="1.9"/>
+<rect x="527.429" y="867.25" width="11.014" height="8.645" rx="0.65" fill="#c9bcdb" stroke="none" stroke-width="1.9"/>
+<rect x="540.143" y="867.25" width="11.014" height="8.645" rx="0.65" fill="#c2b3d7" stroke="none" stroke-width="1.9"/>
+<rect x="552.857" y="867.25" width="11.014" height="8.645" rx="0.65" fill="#beaed4" stroke="none" stroke-width="1.9"/>
+<rect x="565.571" y="867.25" width="11.014" height="8.645" rx="0.65" fill="#bdadd3" stroke="none" stroke-width="1.9"/>
+<rect x="578.286" y="867.25" width="11.014" height="8.645" rx="0.65" fill="#bfafd5" stroke="none" stroke-width="1.9"/>
+<rect x="591" y="867.25" width="11.014" height="8.645" rx="0.65" fill="#c3b5d8" stroke="none" stroke-width="1.9"/>
+<rect x="603.714" y="867.25" width="11.014" height="8.645" rx="0.65" fill="#7f61ab" stroke="none" stroke-width="1.9"/>
+<rect x="616.429" y="867.25" width="11.014" height="8.645" rx="0.65" fill="#886bb1" stroke="none" stroke-width="1.9"/>
+<rect x="629.143" y="867.25" width="11.014" height="8.645" rx="0.65" fill="#876bb1" stroke="none" stroke-width="1.9"/>
+<rect x="641.857" y="867.25" width="11.014" height="8.645" rx="0.65" fill="#cabedc" stroke="none" stroke-width="1.9"/>
+<rect x="654.571" y="867.25" width="11.014" height="8.645" rx="0.65" fill="#c3b5d8" stroke="none" stroke-width="1.9"/>
+<rect x="667.286" y="867.25" width="11.014" height="8.645" rx="0.65" fill="#beafd5" stroke="none" stroke-width="1.9"/>
+<rect x="413" y="878.625" width="267" height="8.645" rx="1" fill="#e1e9f0" stroke="none" stroke-width="1.9"/>
+<rect x="413" y="878.625" width="11.014" height="8.645" rx="0.65" fill="#b3c6d9" stroke="none" stroke-width="1.9"/>
+<rect x="425.714" y="878.625" width="11.014" height="8.645" rx="0.65" fill="#bfd0df" stroke="none" stroke-width="1.9"/>
+<rect x="438.429" y="878.625" width="11.014" height="8.645" rx="0.65" fill="#c2d1e1" stroke="none" stroke-width="1.9"/>
+<rect x="451.143" y="878.625" width="11.014" height="8.645" rx="0.65" fill="#b5c8da" stroke="none" stroke-width="1.9"/>
+<rect x="463.857" y="878.625" width="11.014" height="8.645" rx="0.65" fill="#abc0d5" stroke="none" stroke-width="1.9"/>
+<rect x="476.571" y="878.625" width="11.014" height="8.645" rx="0.65" fill="#a4bbd2" stroke="none" stroke-width="1.9"/>
+<rect x="489.286" y="878.625" width="11.014" height="8.645" rx="0.65" fill="#a0b9d0" stroke="none" stroke-width="1.9"/>
+<rect x="502" y="878.625" width="11.014" height="8.645" rx="0.65" fill="#a2bad1" stroke="none" stroke-width="1.9"/>
+<rect x="514.714" y="878.625" width="11.014" height="8.645" rx="0.65" fill="#a8bed3" stroke="none" stroke-width="1.9"/>
+<rect x="527.429" y="878.625" width="11.014" height="8.645" rx="0.65" fill="#b1c5d8" stroke="none" stroke-width="1.9"/>
+<rect x="540.143" y="878.625" width="11.014" height="8.645" rx="0.65" fill="#bdcede" stroke="none" stroke-width="1.9"/>
+<rect x="552.857" y="878.625" width="11.014" height="8.645" rx="0.65" fill="#c4d3e2" stroke="none" stroke-width="1.9"/>
+<rect x="565.571" y="878.625" width="11.014" height="8.645" rx="0.65" fill="#b8cadb" stroke="none" stroke-width="1.9"/>
+<rect x="578.286" y="878.625" width="11.014" height="8.645" rx="0.65" fill="#adc2d6" stroke="none" stroke-width="1.9"/>
+<rect x="591" y="878.625" width="11.014" height="8.645" rx="0.65" fill="#a5bcd2" stroke="none" stroke-width="1.9"/>
+<rect x="603.714" y="878.625" width="11.014" height="8.645" rx="0.65" fill="#a1b9d0" stroke="none" stroke-width="1.9"/>
+<rect x="616.429" y="878.625" width="11.014" height="8.645" rx="0.65" fill="#a1b9d0" stroke="none" stroke-width="1.9"/>
+<rect x="629.143" y="878.625" width="11.014" height="8.645" rx="0.65" fill="#a6bdd3" stroke="none" stroke-width="1.9"/>
+<rect x="641.857" y="878.625" width="11.014" height="8.645" rx="0.65" fill="#4373a2" stroke="none" stroke-width="1.9"/>
+<rect x="654.571" y="878.625" width="11.014" height="8.645" rx="0.65" fill="#4f7ca7" stroke="none" stroke-width="1.9"/>
+<rect x="667.286" y="878.625" width="11.014" height="8.645" rx="0.65" fill="#5b85ae" stroke="none" stroke-width="1.9"/>
+<text x="467.378" y="924.116" fill="#075F59" font-size="22" font-family="Consolas, Menlo, monospace" font-weight="bold" font-style="normal" textLength="157.244" lengthAdjust="spacingAndGlyphs">U   [T,8,384]</text>
+<path d="M707 812 L743.97 812" fill="none" stroke="#285F94" stroke-width="2.8"/>
+<path d="M752 812 L741 816.895 L741 807.105 Z" fill="#285F94" stroke="none" stroke-width="0"/>
+<rect x="752" y="684" width="259" height="261" rx="7" fill="#FFFFFF" stroke="#087668" stroke-width="2"/>
+<rect x="753.7" y="685.7" width="255.6" height="43" rx="6" fill="#E0F4EF" stroke="none" stroke-width="1.9"/>
+<rect x="753.7" y="722" width="255.6" height="7" rx="0" fill="#E0F4EF" stroke="none" stroke-width="1.9"/>
+<text x="805.9" y="713.474" fill="#075F59" font-size="21.6" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="bold" font-style="normal" textLength="151.2" lengthAdjust="spacingAndGlyphs">场景与八路混合</text>
+<text x="803.9" y="757.379" fill="#263C53" font-size="19.4" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="155.2" lengthAdjust="spacingAndGlyphs">展平轨迹和特征轴</text>
+<text x="838.835" y="790.393" fill="#152B43" font-size="19.4" font-family="Consolas, Menlo, monospace" font-weight="normal" font-style="normal" textLength="85.33" lengthAdjust="spacingAndGlyphs">[T,3072]</text>
+<text x="810.654" y="826.046" fill="#263C53" font-size="19.4" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="141.692" lengthAdjust="spacingAndGlyphs">拼上 3 维 Scene</text>
+<text x="838.835" y="859.06" fill="#152B43" font-size="19.4" font-family="Consolas, Menlo, monospace" font-weight="normal" font-style="normal" textLength="85.33" lengthAdjust="spacingAndGlyphs">[T,3075]</text>
+<text x="794.271" y="894.712" fill="#263C53" font-size="19.4" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="174.458" lengthAdjust="spacingAndGlyphs">线性层 3075 → 768</text>
+<text x="842.244" y="928.005" fill="#075F59" font-size="20.4" font-family="Consolas, Menlo, monospace" font-weight="bold" font-style="normal" textLength="78.512" lengthAdjust="spacingAndGlyphs">[T,768]</text>
+<path d="M1011 812 L1044.97 812" fill="none" stroke="#285F94" stroke-width="2.8"/>
+<path d="M1053 812 L1042 816.895 L1042 807.105 Z" fill="#285F94" stroke="none" stroke-width="0"/>
+<rect x="1053" y="684" width="340" height="261" rx="7" fill="#FFFFFF" stroke="#285F94" stroke-width="2"/>
+<rect x="1054.7" y="685.7" width="336.6" height="43" rx="6" fill="#E5F0FC" stroke="none" stroke-width="1.9"/>
+<rect x="1054.7" y="722" width="336.6" height="7" rx="0" fill="#E5F0FC" stroke="none" stroke-width="1.9"/>
+<text x="1140.479" y="713.216" fill="#184A78" font-size="22" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-style="normal" textLength="165.043" lengthAdjust="spacingAndGlyphs">Temporal Block</text>
+<text x="1146.876" y="757.063" fill="#263C53" font-size="19.5" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal" textLength="152.249" lengthAdjust="spacingAndGlyphs">u = LayerNorm(x)</text>
+<text x="1121.149" y="790.421" fill="#152B43" font-size="19.5" font-family="Consolas, Menlo, monospace" font-weight="normal" font-style="normal" textLength="203.703" lengthAdjust="spacingAndGlyphs">[T,768] → [1,768,T]</text>
+<text x="1136.397" y="826.08" fill="#263C53" font-size="19.5" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="173.205" lengthAdjust="spacingAndGlyphs">逐通道卷积，核宽 5</text>
+<text x="1118.235" y="860.414" fill="#263C53" font-size="19.5" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="209.53" lengthAdjust="spacingAndGlyphs">转回 [T,768]，与 u 相加</text>
+<text x="1112.398" y="894.747" fill="#263C53" font-size="19.5" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="221.203" lengthAdjust="spacingAndGlyphs">前馈 768 → 1536 → 768</text>
+<text x="1094.698" y="929.08" fill="#263C53" font-size="19.5" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="256.604" lengthAdjust="spacingAndGlyphs">加回 x，早期 3 层、晚期 4 层</text>
+<path d="M1393 812 L1426.97 812" fill="none" stroke="#285F94" stroke-width="2.8"/>
+<path d="M1435 812 L1424 816.895 L1424 807.105 Z" fill="#285F94" stroke="none" stroke-width="0"/>
+<rect x="1435" y="684" width="329" height="261" rx="7" fill="#FFFFFF" stroke="#285F94" stroke-width="2"/>
+<rect x="1436.7" y="685.7" width="325.6" height="43" rx="6" fill="#E5F0FC" stroke="none" stroke-width="1.9"/>
+<rect x="1436.7" y="722" width="325.6" height="7" rx="0" fill="#E5F0FC" stroke="none" stroke-width="1.9"/>
+<text x="1556.5" y="713.439" fill="#184A78" font-size="21.5" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="bold" font-style="normal" textLength="86" lengthAdjust="spacingAndGlyphs">限幅残差</text>
+<text x="1523.756" y="757.344" fill="#263C53" font-size="19.3" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="151.488" lengthAdjust="spacingAndGlyphs">GELU 与线性投影</text>
+<text x="1503.999" y="790.365" fill="#152B43" font-size="19.3" font-family="Consolas, Menlo, monospace" font-weight="normal" font-style="normal" textLength="191.002" lengthAdjust="spacingAndGlyphs">[T,768] → [T,1024]</text>
+<text x="1503" y="826.011" fill="#263C53" font-size="19.3" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="193" lengthAdjust="spacingAndGlyphs">重叠概率调节更新幅度</text>
+<text x="1513.786" y="860.344" fill="#263C53" font-size="19.3" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="171.429" lengthAdjust="spacingAndGlyphs">早期上限系数 0.075</text>
+<text x="1513.786" y="894.678" fill="#263C53" font-size="19.3" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="171.429" lengthAdjust="spacingAndGlyphs">晚期上限系数 0.050</text>
+<text x="1492.158" y="929.011" fill="#263C53" font-size="19.3" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="214.684" lengthAdjust="spacingAndGlyphs">加回输入，得到 [T,1024]</text>
+<text x="33" y="981.747" fill="#075F59" font-size="19.5" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="523.548" lengthAdjust="spacingAndGlyphs">a 为该路发言概率。每路独立调制，全局场景在混合层加入。</text>
+<text x="1316.837" y="981.561" fill="#075F59" font-size="23.6" font-family="Consolas, Menlo, monospace" font-weight="bold" font-style="normal" textLength="441.163" lengthAdjust="spacingAndGlyphs">U = a · GELU(X · (1 + tanh γ) + β)</text>
+<path d="M32 1004 L1768 1004" fill="none" stroke="#BCCAD7" stroke-width="1.9"/>
+</g>
+<g id="c-acoustic-skip">
+<text x="30" y="1050.367" fill="#152B43" font-size="29" font-family="Georgia, Times New Roman, serif" font-weight="bold" font-style="normal" textLength="41.319" lengthAdjust="spacingAndGlyphs">(c)</text>
+<text x="88" y="1051.034" fill="#152B43" font-size="29" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="bold" font-style="normal" textLength="369.792" lengthAdjust="spacingAndGlyphs">AcousticSkip 跨层门控融合</text>
+<text x="1032.822" y="1048.92" fill="#8D4113" font-size="20" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="732.178" lengthAdjust="spacingAndGlyphs">P 是 VQAdaptor 的输出，B 是 80 ms 适配器的输出，二者形状均为 [125,1024]。</text>
+<rect x="33" y="1092" width="487" height="218" rx="7" fill="#FFFFFF" stroke="#AE531C" stroke-width="2"/>
+<circle cx="69" cy="1128" r="21" fill="#FDEBD9" stroke="none" stroke-width="2"/>
+<text x="62.127" y="1134.95" fill="#8D4113" font-size="25" font-family="Consolas, Menlo, monospace" font-weight="bold" font-style="normal" textLength="13.745" lengthAdjust="spacingAndGlyphs">h</text>
+<text x="103" y="1134.92" fill="#8D4113" font-size="20" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="bold" font-style="normal" textLength="76.582" lengthAdjust="spacingAndGlyphs">第 16 层</text>
+<text x="297.831" y="1134.539" fill="#263C53" font-size="18.9" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="202.169" lengthAdjust="spacingAndGlyphs">四帧平均，1024 → 128</text>
+<path d="M49 1164 L504 1164" fill="none" stroke="#DEC4B0" stroke-width="1.3"/>
+<circle cx="69" cy="1200" r="21" fill="#FDEBD9" stroke="none" stroke-width="2"/>
+<text x="62.127" y="1206.95" fill="#8D4113" font-size="25" font-family="Consolas, Menlo, monospace" font-weight="bold" font-style="normal" textLength="13.745" lengthAdjust="spacingAndGlyphs">y</text>
+<text x="103" y="1206.92" fill="#8D4113" font-size="20" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="bold" font-style="normal" textLength="59.102" lengthAdjust="spacingAndGlyphs">投影 P</text>
+<text x="297.831" y="1206.539" fill="#263C53" font-size="18.9" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="202.169" lengthAdjust="spacingAndGlyphs">归一化后，1024 → 128</text>
+<path d="M49 1236 L504 1236" fill="none" stroke="#DEC4B0" stroke-width="1.3"/>
+<circle cx="69" cy="1272" r="21" fill="#FDEBD9" stroke="none" stroke-width="2"/>
+<text x="62.127" y="1278.95" fill="#8D4113" font-size="25" font-family="Consolas, Menlo, monospace" font-weight="bold" font-style="normal" textLength="13.745" lengthAdjust="spacingAndGlyphs">s</text>
+<text x="103" y="1278.92" fill="#8D4113" font-size="20" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="bold" font-style="normal" textLength="80" lengthAdjust="spacingAndGlyphs">条件先验</text>
+<text x="222.794" y="1278.539" fill="#263C53" font-size="18.9" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="277.206" lengthAdjust="spacingAndGlyphs">增量投影 + 活动投影 + 加权声纹</text>
+<path d="M520 1200 L561.97 1200" fill="none" stroke="#AE531C" stroke-width="2.7"/>
+<path d="M570 1200 L559 1204.895 L559 1195.105 Z" fill="#AE531C" stroke="none" stroke-width="0"/>
+<rect x="570" y="1092" width="347" height="218" rx="7" fill="#FFFFFF" stroke="#AE531C" stroke-width="2"/>
+<rect x="571.7" y="1093.7" width="343.6" height="42" rx="6" fill="#FDEBD9" stroke="none" stroke-width="1.9"/>
+<rect x="571.7" y="1129" width="343.6" height="7" rx="0" fill="#FDEBD9" stroke="none" stroke-width="1.9"/>
+<text x="655.5" y="1121.112" fill="#8D4113" font-size="22" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="bold" font-style="normal" textLength="176" lengthAdjust="spacingAndGlyphs">拼接后生成逐维门</text>
+<text x="638.293" y="1163.751" fill="#263C53" font-size="19.8" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="210.414" lengthAdjust="spacingAndGlyphs">h、y、s 各为 [125,128]</text>
+<text x="629.196" y="1195.204" fill="#152B43" font-size="19.8" font-family="Consolas, Menlo, monospace" font-weight="normal" font-style="normal" textLength="228.609" lengthAdjust="spacingAndGlyphs">[125,384] → [125,128]</text>
+<text x="600.551" y="1228.282" fill="#8D4113" font-size="20.8" font-family="Consolas, Menlo, monospace" font-weight="bold" font-style="normal" textLength="285.898" lengthAdjust="spacingAndGlyphs">g = sigmoid(W[h,y,s] + b)</text>
+<text x="634.859" y="1261.082" fill="#8D4113" font-size="20.8" font-family="Consolas, Menlo, monospace" font-weight="bold" font-style="normal" textLength="217.283" lengthAdjust="spacingAndGlyphs">z = y + g · (h + s)</text>
+<text x="694.512" y="1293.604" fill="#152B43" font-size="19.8" font-family="Consolas, Menlo, monospace" font-weight="normal" font-style="normal" textLength="97.975" lengthAdjust="spacingAndGlyphs">[125,128]</text>
+<path d="M917 1200 L958.97 1200" fill="none" stroke="#AE531C" stroke-width="2.7"/>
+<path d="M967 1200 L956 1204.895 L956 1195.105 Z" fill="#AE531C" stroke="none" stroke-width="0"/>
+<rect x="967" y="1092" width="376" height="218" rx="7" fill="#FFFFFF" stroke="#AE531C" stroke-width="2"/>
+<rect x="968.7" y="1093.7" width="372.6" height="42" rx="6" fill="#FDEBD9" stroke="none" stroke-width="1.9"/>
+<rect x="968.7" y="1129" width="372.6" height="7" rx="0" fill="#FDEBD9" stroke="none" stroke-width="1.9"/>
+<text x="1100" y="1121.112" fill="#8D4113" font-size="22" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="bold" font-style="normal" textLength="110" lengthAdjust="spacingAndGlyphs">两个时序块</text>
+<text x="1058.507" y="1163.682" fill="#263C53" font-size="19.6" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="192.985" lengthAdjust="spacingAndGlyphs">通道优先  [1,128,125]</text>
+<text x="1067.953" y="1196.482" fill="#263C53" font-size="19.6" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="174.094" lengthAdjust="spacingAndGlyphs">逐通道卷积，核宽 3</text>
+<text x="1066.207" y="1229.282" fill="#263C53" font-size="19.6" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="177.587" lengthAdjust="spacingAndGlyphs">膨胀率依次为 1 和 2</text>
+<text x="1010.345" y="1262.082" fill="#263C53" font-size="19.6" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="289.311" lengthAdjust="spacingAndGlyphs">线性层 128 → 256，GLU → 128</text>
+<text x="1047.013" y="1294.882" fill="#263C53" font-size="19.6" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="215.973" lengthAdjust="spacingAndGlyphs">线性层与残差  [125,128]</text>
+<path d="M1343 1200 L1384.97 1200" fill="none" stroke="#AE531C" stroke-width="2.7"/>
+<path d="M1393 1200 L1382 1204.895 L1382 1195.105 Z" fill="#AE531C" stroke="none" stroke-width="0"/>
+<rect x="1393" y="1092" width="371" height="218" rx="7" fill="#FFFFFF" stroke="#285F94" stroke-width="2"/>
+<rect x="1394.7" y="1093.7" width="367.6" height="42" rx="6" fill="#E5F0FC" stroke="none" stroke-width="1.9"/>
+<rect x="1394.7" y="1129" width="367.6" height="7" rx="0" fill="#E5F0FC" stroke="none" stroke-width="1.9"/>
+<text x="1501.5" y="1121.112" fill="#184A78" font-size="22" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="bold" font-style="normal" textLength="154" lengthAdjust="spacingAndGlyphs">回到解码器宽度</text>
+<text x="1460.372" y="1163.716" fill="#263C53" font-size="19.7" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="236.256" lengthAdjust="spacingAndGlyphs">归一化后投影 128 → 1024</text>
+<text x="1451.306" y="1196.516" fill="#263C53" font-size="19.7" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="254.388" lengthAdjust="spacingAndGlyphs">按 B 每帧 RMS 的 5.5% 限幅</text>
+<text x="1527.286" y="1228.255" fill="#184A78" font-size="20.7" font-family="Consolas, Menlo, monospace" font-weight="bold" font-style="normal" textLength="102.429" lengthAdjust="spacingAndGlyphs">Y = B + Δ</text>
+<text x="1521.595" y="1261.055" fill="#184A78" font-size="20.7" font-family="Consolas, Menlo, monospace" font-weight="bold" font-style="normal" textLength="113.81" lengthAdjust="spacingAndGlyphs">[125,1024]</text>
+<text x="1480" y="1294.916" fill="#263C53" font-size="19.7" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="197" lengthAdjust="spacingAndGlyphs">替换音频占位符的嵌入</text>
+<text x="33" y="1351.712" fill="#8D4113" font-size="19.4" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="1091.335" lengthAdjust="spacingAndGlyphs">先验 s 将适配增量 B − P（1024 → 128）、场景与各路状态（27 → 128）、按活动和置信度加权的声纹（192 → 128）相加。</text>
+<path d="M32 1376 L1768 1376" fill="none" stroke="#BCCAD7" stroke-width="1.9"/>
+</g>
+<g id="d-autoregressive-decoder">
+<text x="30" y="1422.367" fill="#152B43" font-size="29" font-family="Georgia, Times New Roman, serif" font-weight="bold" font-style="normal" textLength="45.143" lengthAdjust="spacingAndGlyphs">(d)</text>
+<text x="88" y="1423.034" fill="#152B43" font-size="29" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="bold" font-style="normal" textLength="313.619" lengthAdjust="spacingAndGlyphs">Qwen3 解码与话轮输出</text>
+<text x="1147.49" y="1420.816" fill="#184A78" font-size="19.7" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="617.51" lengthAdjust="spacingAndGlyphs">前缀长度随音频与模板变化。图中 [4.16][S02]正文[6.40] 为格式示例。</text>
+<rect x="33" y="1460" width="325" height="212" rx="7" fill="#FFFFFF" stroke="#285F94" stroke-width="2"/>
+<rect x="34.7" y="1461.7" width="321.6" height="41" rx="6" fill="#E5F0FC" stroke="none" stroke-width="1.9"/>
+<rect x="34.7" y="1496" width="321.6" height="7" rx="0" fill="#E5F0FC" stroke="none" stroke-width="1.9"/>
+<text x="151.5" y="1488.612" fill="#184A78" font-size="22" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="bold" font-style="normal" textLength="88" lengthAdjust="spacingAndGlyphs">输入前缀</text>
+<text x="129.534" y="1529.87" fill="#263C53" font-size="18.7" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="131.932" lengthAdjust="spacingAndGlyphs">125 个音频位置</text>
+<text x="72.818" y="1561.67" fill="#263C53" font-size="18.7" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="245.364" lengthAdjust="spacingAndGlyphs">时间数字 5 和 10 共 3 个位置</text>
+<text x="94.851" y="1593.47" fill="#263C53" font-size="18.7" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="201.299" lengthAdjust="spacingAndGlyphs">指令与模板占 86 个位置</text>
+<text x="98.02" y="1624.277" fill="#184A78" font-size="19.7" font-family="Consolas, Menlo, monospace" font-weight="bold" font-style="normal" textLength="194.961" lengthAdjust="spacingAndGlyphs">125 + 3 + 86 = 214</text>
+<text x="141.344" y="1656.077" fill="#184A78" font-size="19.7" font-family="Consolas, Menlo, monospace" font-weight="bold" font-style="normal" textLength="108.312" lengthAdjust="spacingAndGlyphs">[214,1024]</text>
+<path d="M358 1566 L391.97 1566" fill="none" stroke="#285F94" stroke-width="2.7"/>
+<path d="M400 1566 L389 1570.895 L389 1561.105 Z" fill="#285F94" stroke="none" stroke-width="0"/>
+<rect x="400" y="1460" width="421" height="212" rx="7" fill="#FFFFFF" stroke="#285F94" stroke-width="2"/>
+<rect x="401.7" y="1461.7" width="417.6" height="41" rx="6" fill="#E5F0FC" stroke="none" stroke-width="1.9"/>
+<rect x="401.7" y="1496" width="417.6" height="7" rx="0" fill="#E5F0FC" stroke="none" stroke-width="1.9"/>
+<text x="494.27" y="1488.612" fill="#184A78" font-size="22" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="bold" font-style="normal" textLength="232.461" lengthAdjust="spacingAndGlyphs">分组查询注意力 · 28 层</text>
+<text x="458.232" y="1528.71" fill="#152B43" font-size="19.1" font-family="Consolas, Menlo, monospace" font-weight="normal" font-style="normal" textLength="304.537" lengthAdjust="spacingAndGlyphs">Q      1024 → 2048 → 16 × 128</text>
+<text x="458.232" y="1560.51" fill="#152B43" font-size="19.1" font-family="Consolas, Menlo, monospace" font-weight="normal" font-style="normal" textLength="304.537" lengthAdjust="spacingAndGlyphs">K, V   1024 → 1024 →  8 × 128</text>
+<text x="490.104" y="1593.609" fill="#263C53" font-size="19.1" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="240.792" lengthAdjust="spacingAndGlyphs">每两个查询头共享一组 K、V</text>
+<text x="452.17" y="1625.409" fill="#263C53" font-size="19.1" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="316.661" lengthAdjust="spacingAndGlyphs">注意力输出 2048 → 1024，残差相加</text>
+<text x="476.721" y="1656.865" fill="#263C53" font-size="19.1" font-family="Arial, Helvetica, sans-serif" font-weight="normal" font-style="normal" textLength="267.559" lengthAdjust="spacingAndGlyphs">SwiGLU  1024 → 3072 → 1024</text>
+<path d="M821 1566 L854.97 1566" fill="none" stroke="#285F94" stroke-width="2.7"/>
+<path d="M863 1566 L852 1570.895 L852 1561.105 Z" fill="#285F94" stroke="none" stroke-width="0"/>
+<rect x="863" y="1460" width="300" height="212" rx="7" fill="#FFFFFF" stroke="#285F94" stroke-width="2"/>
+<rect x="864.7" y="1461.7" width="296.6" height="41" rx="6" fill="#E5F0FC" stroke="none" stroke-width="1.9"/>
+<rect x="864.7" y="1496" width="296.6" height="7" rx="0" fill="#E5F0FC" stroke="none" stroke-width="1.9"/>
+<text x="969" y="1488.612" fill="#184A78" font-size="22" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="bold" font-style="normal" textLength="88" lengthAdjust="spacingAndGlyphs">词表投影</text>
+<text x="935" y="1530.147" fill="#263C53" font-size="19.5" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="156" lengthAdjust="spacingAndGlyphs">取末位置隐藏状态</text>
+<text x="967.916" y="1560.899" fill="#184A78" font-size="20.5" font-family="Consolas, Menlo, monospace" font-weight="bold" font-style="normal" textLength="90.168" lengthAdjust="spacingAndGlyphs">[1,1024]</text>
+<text x="925.25" y="1593.747" fill="#263C53" font-size="19.5" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="175.5" lengthAdjust="spacingAndGlyphs">与输入嵌入共享权重</text>
+<text x="956.645" y="1624.499" fill="#184A78" font-size="20.5" font-family="Consolas, Menlo, monospace" font-weight="bold" font-style="normal" textLength="112.71" lengthAdjust="spacingAndGlyphs">[1,151936]</text>
+<text x="915.5" y="1657.347" fill="#263C53" font-size="19.5" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="195" lengthAdjust="spacingAndGlyphs">每个候选词元一个分数</text>
+<path d="M1163 1566 L1196.97 1566" fill="none" stroke="#285F94" stroke-width="2.7"/>
+<path d="M1205 1566 L1194 1570.895 L1194 1561.105 Z" fill="#285F94" stroke="none" stroke-width="0"/>
+<rect x="1205" y="1460" width="559" height="212" rx="7" fill="#FFFFFF" stroke="#285F94" stroke-width="2"/>
+<rect x="1206.7" y="1461.7" width="555.6" height="41" rx="6" fill="#E5F0FC" stroke="none" stroke-width="1.9"/>
+<rect x="1206.7" y="1496" width="555.6" height="7" rx="0" fill="#E5F0FC" stroke="none" stroke-width="1.9"/>
+<text x="1374.5" y="1488.612" fill="#184A78" font-size="22" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="bold" font-style="normal" textLength="220" lengthAdjust="spacingAndGlyphs">文本防重复与贪心选择</text>
+<text x="1306.619" y="1530.043" fill="#263C53" font-size="19.2" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="355.762" lengthAdjust="spacingAndGlyphs">将刚输入的词嵌入分为 8 组，每组 128 维</text>
+<text x="1313.959" y="1561.843" fill="#263C53" font-size="19.2" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="341.081" lengthAdjust="spacingAndGlyphs">逐组相加并归一化，与近 32 个词元比较</text>
+<text x="1302.995" y="1593.643" fill="#263C53" font-size="19.2" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="363.009" lengthAdjust="spacingAndGlyphs">相似度 [1,32] → 32 → 1，得到限幅惩罚值</text>
+<text x="1302.1" y="1625.443" fill="#263C53" font-size="19.2" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="364.8" lengthAdjust="spacingAndGlyphs">只从刚输入词元的下一步分数中扣除惩罚值</text>
+<text x="1321.3" y="1657.243" fill="#263C53" font-size="19.2" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="326.4" lengthAdjust="spacingAndGlyphs">选择最高分词元，继续生成，直至结束</text>
+<text x="33" y="1723.989" fill="#152B43" font-size="20.2" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="normal" font-style="normal" textLength="1090.119" lengthAdjust="spacingAndGlyphs">八路活动轨迹在单个适配器内先独立调制、再混合。说话人编号由 Qwen3 生成，轨迹序号与输出编号没有固定对应关系。</text>
+</g>
+</svg>

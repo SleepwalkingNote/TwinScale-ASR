@@ -1,0 +1,6 @@
+# Separate environment used only by the ReDimNet2 subprocess.
+torch==2.8.0
+torchaudio==2.8.0
+numpy==2.2.6
+scipy==1.17.1
+soundfile==0.14.0

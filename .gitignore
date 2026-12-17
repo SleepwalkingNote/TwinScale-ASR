@@ -1,0 +1,33 @@
+# User audio, model files and runtime outputs
+weights/
+.tools/
+.cache/
+runs/
+data/
+outputs/
+logs/
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.pt
+*.ckpt
+*.onnx
+*.safetensors
+*.zip
+*.log
+*.tar.gz
+*.part
+# Developer-specific files
+.venv*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env*
+*.local.*
+*.pem
+*.key
+*.token
+.idea/
+.vscode/
+.DS_Store

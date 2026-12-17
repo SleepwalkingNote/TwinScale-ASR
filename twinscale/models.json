@@ -1,0 +1,121 @@
+{
+  "moss_joint": {
+    "id": "OpenMOSS-Team/MOSS-Transcribe-Diarize",
+    "sha": "10304d926740cf5a5cee05a268086e3265197910",
+    "siblings": [
+      {
+        "rfilename": "added_tokens.json",
+        "blobId": "b54f9135e44c1e81047e8d05cb027af8bc039eed",
+        "size": 707
+      },
+      {
+        "rfilename": "chat_template.jinja",
+        "blobId": "9211db1411b2480fd0698b12fb1b34d08449e9f6",
+        "size": 4762
+      },
+      {
+        "rfilename": "config.json",
+        "blobId": "87f0b37e0048e8b10b914cfa0dbfe887f96fab01",
+        "size": 2335
+      },
+      {
+        "rfilename": "configuration_moss_transcribe_diarize.py",
+        "blobId": "d82c5c6fdfdd408a408c8ad06b8d7149312e32c8",
+        "size": 2663
+      },
+      {
+        "rfilename": "generation_config.json",
+        "blobId": "70fb308092f1563e0d716b7e1933e44ca3ff438c",
+        "size": 107
+      },
+      {
+        "rfilename": "merges.txt",
+        "blobId": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+        "size": 1671853
+      },
+      {
+        "rfilename": "model-00000-of-00001.safetensors",
+        "blobId": "b458c6c61d8b21e992a30f8ac02191c17cc4e013",
+        "size": 1817113576,
+        "lfs": {
+          "sha256": "9a0ceb4ab7330357db3ff583dba8d83625d5b733b00e1d55d6970e11b07026c4",
+          "size": 1817113576,
+          "pointerSize": 135
+        }
+      },
+      {
+        "rfilename": "model.safetensors.index.json",
+        "blobId": "97047f804b673b7f4192d72823262ea790f32208",
+        "size": 65401
+      },
+      {
+        "rfilename": "modeling_moss_transcribe_diarize.py",
+        "blobId": "d6c3db9569a1302a24b9b55aacff9934096fb626",
+        "size": 15101
+      },
+      {
+        "rfilename": "preprocessor_config.json",
+        "blobId": "c876ba478425fdf8bc1d36b35fa165a151284602",
+        "size": 315
+      },
+      {
+        "rfilename": "processing_moss_transcribe_diarize.py",
+        "blobId": "783d899c56b405960b87b9323f09c82ce67acfa5",
+        "size": 10975
+      },
+      {
+        "rfilename": "processor_config.json",
+        "blobId": "5a3d630b8cb8387a082a36897413f49011180ba6",
+        "size": 292
+      },
+      {
+        "rfilename": "special_tokens_map.json",
+        "blobId": "ac23c0aaa2434523c494330aeb79c58395378103",
+        "size": 613
+      },
+      {
+        "rfilename": "tokenizer.json",
+        "blobId": "5ac718f112af542c39adcd73bb3bde829991ce0c",
+        "size": 11423222,
+        "lfs": {
+          "sha256": "bcf03774334462d6e34b5005cb11120a62275f146ee2953e68731ecdbce84fbb",
+          "size": 11423222,
+          "pointerSize": 133
+        }
+      },
+      {
+        "rfilename": "tokenizer_config.json",
+        "blobId": "f8ef6420f8887c88dc6e100c77f580c462e3b37e",
+        "size": 503
+      },
+      {
+        "rfilename": "vocab.json",
+        "blobId": "4783fe10ac3adce15ac8f358ef5462739852c569",
+        "size": 2776833
+      }
+    ]
+  },
+  "nemotron": {
+    "id": "nvidia/Nemotron-3-Diarization",
+    "sha": "52a432672732425e4c19765b9fec9b5810e6f4ba",
+    "siblings": [
+      {
+        "rfilename": "config.json",
+        "size": 1458,
+        "blobId": "d09665951c8d48abe9c74626cd39fbfd615297fe"
+      },
+      {
+        "rfilename": "processor_config.json",
+        "size": 623,
+        "blobId": "5779fbbbb8401983be84e0b4f09a236ad8227dfe"
+      },
+      {
+        "rfilename": "model.safetensors",
+        "size": 396954592,
+        "lfs": {
+          "sha256": "c074d86335b3b794f8fa5edc25594558f128bdb3914d27806a3a5a2e44963cb6"
+        }
+      }
+    ]
+  }
+}
